@@ -1,0 +1,1593 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BIO 112: Human Biology Study Studio</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;600;700&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            arabic: ['Cairo', 'sans-serif'],
+          },
+          colors: {
+            espresso: '#2c261f',
+            beige: {
+              main: '#f4efe6',
+              card: '#fbf8f3',
+              side: '#ebe4d8',
+              border: '#d8cebe',
+              muted: '#5c5245',
+            },
+            night: {
+              main: '#12100e',
+              card: '#1b1815',
+              side: '#161310',
+              border: '#342e27',
+              text: '#f0e9dd',
+              muted: '#b5aa99',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #f4efe6;
+      color: #2c261f;
+    }
+    .dark body {
+      background-color: #12100e;
+      color: #f0e9dd;
+    }
+    .ar {
+      font-family: 'Cairo', sans-serif;
+      direction: rtl;
+      text-align: right;
+      display: block;
+      margin-top: 0.3rem;
+      line-height: 1.6;
+    }
+    .ar-inline {
+      font-family: 'Cairo', sans-serif;
+      direction: rtl;
+      unicode-bidi: isolate;
+    }
+    .story-panel {
+      border: 2px solid #2c261f;
+      box-shadow: 5px 5px 0px #d8cebe;
+    }
+    .dark .story-panel {
+      border-color: #6b5f50;
+      box-shadow: 5px 5px 0px #000000;
+    }
+    .speech-bubble {
+      border: 2px solid #2c261f;
+      border-radius: 0.5rem;
+    }
+    .dark .speech-bubble {
+      border-color: #6b5f50;
+    }
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: #c2b6a3; border-radius: 4px; }
+    .dark ::-webkit-scrollbar-thumb { background: #443c33; }
+  </style>
+</head>
+<body class="bg-beige-main text-espresso dark:bg-night-main dark:text-night-text antialiased transition-colors duration-200 min-h-screen flex flex-col">
+
+  <!-- Top Header Bar -->
+  <header class="sticky top-0 z-40 border-b-2 border-espresso dark:border-night-border bg-beige-main/95 dark:bg-night-main/95 backdrop-blur">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <button id="mobileMenuBtn" type="button" class="lg:hidden p-2 border-2 border-espresso dark:border-night-border hover:bg-beige-side dark:hover:bg-night-card transition" aria-label="Toggle chapter menu">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="square" d="M4 6h16M4 12h16M4 18h16"/>
+          </svg>
+        </button>
+        <div class="flex items-center gap-3">
+          <div class="w-9 h-9 bg-espresso text-beige-main dark:bg-night-text dark:text-night-main flex items-center justify-center font-black text-sm tracking-tight">
+            112
+          </div>
+          <div>
+            <h1 class="text-sm sm:text-base font-black tracking-tight leading-none">BIO 112: HUMAN BIOLOGY</h1>
+            <p class="text-[10px] sm:text-[11px] font-semibold text-beige-muted dark:text-night-muted uppercase tracking-widest mt-1">17TH EDITION STUDY &amp; STORY STUDIO</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Overall Mastery & Theme Toggle -->
+      <div class="flex items-center gap-3 sm:gap-4">
+        <span id="savedIndicator" class="hidden md:inline-flex items-center gap-1.5 text-[11px] font-semibold text-beige-muted dark:text-night-muted opacity-0 transition-opacity duration-300">
+          <span class="w-1.5 h-1.5 rounded-full bg-emerald-700 dark:bg-emerald-400"></span>
+          <span>Progress Saved / <span class="ar-inline">تم حفظ التقدم</span></span>
+        </span>
+
+        <div class="hidden sm:flex items-center gap-2.5 pr-3 border-r border-beige-border dark:border-night-border">
+          <div class="text-right leading-tight">
+            <div class="text-[10px] font-extrabold uppercase tracking-wider text-beige-muted dark:text-night-muted">OVERALL MASTERY</div>
+            <div class="ar-inline text-[10px] font-semibold text-beige-muted dark:text-night-muted">نسبة الإتقان الكلية</div>
+          </div>
+          <div class="w-28 h-2.5 bg-beige-side dark:bg-night-card border border-espresso dark:border-night-border overflow-hidden">
+            <div id="globalProgressBar" class="h-full bg-espresso dark:bg-night-text transition-all duration-300" style="width: 0%"></div>
+          </div>
+          <span id="globalProgressText" class="text-xs font-mono font-bold w-9 text-right">0%</span>
+        </div>
+
+        <button id="themeToggle" type="button" class="px-3 py-1.5 text-[11px] sm:text-xs font-extrabold uppercase tracking-wider border-2 border-espresso dark:border-night-text hover:bg-espresso hover:text-beige-main dark:hover:bg-night-text dark:hover:text-night-main transition flex items-center gap-1.5">
+          <svg class="w-4 h-4 hidden dark:block" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41"/>
+          </svg>
+          <svg class="w-4 h-4 block dark:hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+          </svg>
+          <span id="themeLabel">DARK MODE</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Workspace -->
+  <div class="flex-1 max-w-7xl w-full mx-auto flex relative">
+    <div id="sidebarBackdrop" class="fixed inset-0 bg-black/50 z-30 hidden lg:hidden"></div>
+
+    <!-- Left Sidebar -->
+    <aside id="sidebar" class="fixed lg:sticky top-16 left-0 z-30 h-[calc(100vh-4rem)] w-72 shrink-0 bg-beige-side dark:bg-night-side border-r-2 border-espresso dark:border-night-border overflow-y-auto transform -translate-x-full lg:translate-x-0 transition-transform duration-200 flex flex-col">
+      <div class="p-4 border-b border-beige-border dark:border-night-border">
+        <div class="text-[11px] font-extrabold uppercase tracking-widest text-beige-muted dark:text-night-muted">CURRICULUM INDEX</div>
+        <span class="ar text-xs font-bold text-beige-muted dark:text-night-muted">فهرس المنهج الدراسي</span>
+        <div class="text-[11px] font-medium text-espresso/80 dark:text-night-muted mt-1">6 Chapters • 120 MCQs • Story Mode</div>
+      </div>
+
+      <nav id="chapterNav" class="p-3 space-y-2.5 flex-1"></nav>
+
+      <!-- Sidebar Footer: Study Modes & Reset Progress -->
+      <div class="p-4 border-t border-beige-border dark:border-night-border space-y-3 text-[11px] text-beige-muted dark:text-night-muted">
+        <div class="space-y-1">
+          <div class="font-extrabold uppercase tracking-wider text-espresso dark:text-night-text">Study Modes</div>
+          <p>1. Standard Study Guide (EN + AR)</p>
+          <p>2. Story Mode (Visual Panels)</p>
+          <p>3. Exam Bank (20 MCQs / Chapter)</p>
+        </div>
+
+        <div class="pt-2 border-t border-beige-border dark:border-night-border">
+          <button id="resetProgressBtn" type="button" class="w-full py-2 text-[11px] font-bold uppercase tracking-wider border border-espresso/40 dark:border-night-border hover:bg-red-800 hover:text-white hover:border-red-800 transition">
+            Reset Progress / <span class="ar-inline">إعادة ضبط التقدم</span>
+          </button>
+          <div id="resetConfirmBox" class="hidden mt-2 p-2.5 bg-beige-card dark:bg-night-card border border-red-800 text-[11px] space-y-2">
+            <div class="font-bold text-red-900 dark:text-red-300">Clear all saved scores &amp; completed chapters?</div>
+            <span class="ar text-[11px] text-beige-muted dark:text-night-muted">هل تريد مسح جميع الدرجات والفصول المكتملة؟</span>
+            <div class="flex gap-2 pt-1">
+              <button id="confirmResetYes" type="button" class="flex-1 py-1 bg-red-800 text-white font-bold uppercase">Yes</button>
+              <button id="confirmResetNo" type="button" class="flex-1 py-1 border border-espresso dark:border-night-border font-bold uppercase">Cancel</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="flex-1 min-w-0 p-4 sm:p-6 lg:p-8">
+      <div id="chapterHeader" class="mb-6 pb-5 border-b-2 border-espresso dark:border-night-border"></div>
+
+      <!-- Tab Switcher -->
+      <div class="flex flex-wrap gap-2 mb-6" role="tablist" aria-label="Chapter study modes">
+        <button data-tab="guide" class="tab-btn px-4 py-2.5 text-xs font-extrabold uppercase tracking-wider border-2 border-espresso dark:border-night-text transition flex items-center gap-2">
+          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+          </svg>
+          <span>Standard Study Guide <span class="ar-inline font-semibold normal-case ml-1">/ الدليل الدراسي</span></span>
+        </button>
+        <button data-tab="story" class="tab-btn px-4 py-2.5 text-xs font-extrabold uppercase tracking-wider border-2 border-espresso dark:border-night-text transition flex items-center gap-2">
+          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <rect x="3" y="3" width="18" height="18" rx="1"/><path d="M3 9h18M9 21V9"/>
+          </svg>
+          <span>Story Mode <span class="ar-inline font-semibold normal-case ml-1">/ وضع القصة</span></span>
+        </button>
+        <button data-tab="quiz" class="tab-btn px-4 py-2.5 text-xs font-extrabold uppercase tracking-wider border-2 border-espresso dark:border-night-text transition flex items-center gap-2">
+          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>
+          </svg>
+          <span>Exam Bank <span class="ar-inline font-semibold normal-case ml-1">/ بنك الأسئلة</span></span>
+        </button>
+      </div>
+
+      <section id="tabContent" class="min-h-[60vh]"></section>
+    </main>
+  </div>
+
+  <script>
+    // =========================================================================
+    // REUSABLE LAYOUT HELPERS (EXACT MATCH TO USER SCREENSHOTS)
+    // =========================================================================
+    function bi(en, ar) {
+      return `<div><div class="text-espresso dark:text-night-text leading-relaxed">${en}</div><span class="ar text-[13px] font-medium text-beige-muted dark:text-night-muted">${ar}</span></div>`;
+    }
+
+    function sectionCard(titleEn, titleAr, bodyHtml) {
+      return `
+        <div class="p-5 sm:p-6 bg-beige-card dark:bg-night-card border border-beige-border dark:border-night-border shadow-sm">
+          <div class="flex flex-wrap items-baseline justify-between gap-2 pb-3 mb-5 border-b border-beige-border dark:border-night-border">
+            <h3 class="text-lg font-extrabold tracking-tight text-espresso dark:text-night-text">${titleEn}</h3>
+            <span class="ar-inline text-sm font-bold text-[#1f6e6c] dark:text-teal-400">${titleAr}</span>
+          </div>
+          <div class="space-y-4 text-sm">${bodyHtml}</div>
+        </div>
+      `;
+    }
+
+    function subCard(en, ar) {
+      return `
+        <div class="p-4 bg-beige-main dark:bg-night-main border-l-4 border-espresso dark:border-night-text">
+          ${bi(en, ar)}
+        </div>
+      `;
+    }
+
+    function tableBlock(col1Label, col2Label, rows) {
+      return `
+        <div class="overflow-x-auto">
+          <table class="w-full text-sm border-collapse border border-beige-border dark:border-night-border">
+            <thead class="bg-espresso text-beige-main dark:bg-night-main dark:text-night-text">
+              <tr>
+                <th class="p-3 text-left font-bold w-1/4">${col1Label}</th>
+                <th class="p-3 text-left font-bold">${col2Label}</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-beige-border dark:divide-night-border bg-beige-card dark:bg-night-card">
+              ${rows.map(r => `
+                <tr>
+                  <td class="p-3.5 align-top font-bold text-espresso dark:text-night-text">
+                    <div>${r.termEn}</div>
+                    <span class="ar text-[13px] font-semibold text-beige-muted dark:text-night-muted">${r.termAr}</span>
+                  </td>
+                  <td class="p-3.5 align-top">
+                    ${bi(r.descEn, r.descAr)}
+                  </td>
+                </tr>
+              `).join('')}
+            </tbody>
+          </table>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // BILINGUAL INLINE SVG DIAGRAMS (ZERO EMOJIS, EN + AR LABELS)
+    // =========================================================================
+    const SVG_ART = {
+      ch11_p1: () => `
+        <svg viewBox="0 0 420 180" class="w-full h-auto border border-espresso dark:border-night-border bg-beige-main dark:bg-night-main">
+          <path d="M0,45 L125,45 L125,105 L0,105 Z" fill="#991b1b" stroke="#2c261f" stroke-width="2.5"/>
+          <text x="62" y="70" text-anchor="middle" font-size="10.5" font-weight="800" fill="#ffffff" font-family="Inter">AFFERENT (WIDE)</text>
+          <text x="62" y="88" text-anchor="middle" font-size="10.5" font-weight="700" fill="#fef2f2" font-family="Cairo" direction="rtl">شريين وارد (واسع)</text>
+          <circle cx="200" cy="75" r="52" fill="#fef3c7" stroke="#2c261f" stroke-width="2.5"/>
+          <path d="M160,68 C178,34 222,34 234,68 C246,102 184,114 170,80 C158,52 210,50 220,76" fill="none" stroke="#991b1b" stroke-width="5" stroke-linecap="round"/>
+          <text x="200" y="72" text-anchor="middle" font-size="9.5" font-weight="800" fill="#7f1d1d" font-family="Inter">GLOMERULUS</text>
+          <text x="200" y="86" text-anchor="middle" font-size="9.5" font-weight="700" fill="#7f1d1d" font-family="Cairo" direction="rtl">الكبيبة</text>
+          <path d="M252,58 L420,58 L420,92 L252,92 Z" fill="#7f1d1d" stroke="#2c261f" stroke-width="2.5"/>
+          <text x="336" y="72" text-anchor="middle" font-size="10" font-weight="800" fill="#ffffff" font-family="Inter">EFFERENT (NARROW)</text>
+          <text x="336" y="86" text-anchor="middle" font-size="10" font-weight="700" fill="#fee2e2" font-family="Cairo" direction="rtl">شريين صادر (ضيق)</text>
+          <text x="210" y="148" text-anchor="middle" font-size="11" font-weight="800" fill="currentColor" font-family="Inter">HIGH HYDROSTATIC PRESSURE</text>
+          <text x="210" y="166" text-anchor="middle" font-size="11" font-weight="700" fill="currentColor" font-family="Cairo" direction="rtl">ضغط هيدروستاتيكي مرتفع للترشيح</text>
+        </svg>`,
+      ch11_p2: () => `
+        <svg viewBox="0 0 420 180" class="w-full h-auto border border-espresso dark:border-night-border bg-beige-main dark:bg-night-main">
+          <line x1="210" y1="0" x2="210" y2="180" stroke="#2c261f" stroke-width="3" stroke-dasharray="8,5"/>
+          <text x="105" y="22" text-anchor="middle" font-size="10.5" font-weight="800" fill="#991b1b" font-family="Inter">BLOCKED (NONFILTERABLE)</text>
+          <text x="105" y="38" text-anchor="middle" font-size="10" font-weight="700" fill="#991b1b" font-family="Cairo" direction="rtl">ممنوع العبور (غير قابل للترشيح)</text>
+          <circle cx="58" cy="92" r="21" fill="#991b1b" stroke="#2c261f" stroke-width="2"/>
+          <text x="58" y="89" text-anchor="middle" font-size="9.5" font-weight="800" fill="#fff">RBC</text>
+          <text x="58" y="101" text-anchor="middle" font-size="8" font-weight="700" fill="#fff" font-family="Cairo" direction="rtl">دم حمراء</text>
+          <rect x="102" y="68" width="84" height="48" rx="4" fill="#475569" stroke="#2c261f" stroke-width="2"/>
+          <text x="144" y="89" text-anchor="middle" font-size="10" font-weight="800" fill="#fff">PROTEIN</text>
+          <text x="144" y="105" text-anchor="middle" font-size="9.5" font-weight="700" fill="#e2e8f0" font-family="Cairo" direction="rtl">بروتينات البلازما</text>
+          <text x="315" y="22" text-anchor="middle" font-size="10.5" font-weight="800" fill="#1f6e6c" font-family="Inter">PASSED (FILTERABLE)</text>
+          <text x="315" y="38" text-anchor="middle" font-size="10" font-weight="700" fill="#1f6e6c" font-family="Cairo" direction="rtl">يمر (قابل للترشيح)</text>
+          <circle cx="242" cy="72" r="7" fill="#0ea5e9" stroke="#2c261f" stroke-width="1.5"/>
+          <text x="258" y="69" font-size="10" font-weight="700" fill="currentColor">Water &amp; Salts</text>
+          <text x="258" y="83" font-size="9.5" font-weight="600" fill="currentColor" opacity="0.8" font-family="Cairo" direction="rtl">الماء والأملاح</text>
+          <circle cx="242" cy="112" r="7" fill="#10b981" stroke="#2c261f" stroke-width="1.5"/>
+          <text x="258" y="109" font-size="10" font-weight="700" fill="currentColor">Glucose &amp; Urea</text>
+          <text x="258" y="123" font-size="9.5" font-weight="600" fill="currentColor" opacity="0.8" font-family="Cairo" direction="rtl">الجلوكوز واليوريا</text>
+          <circle cx="242" cy="152" r="7" fill="#f59e0b" stroke="#2c261f" stroke-width="1.5"/>
+          <text x="258" y="149" font-size="10" font-weight="700" fill="currentColor">Amino Acids</text>
+          <text x="258" y="163" font-size="9.5" font-weight="600" fill="currentColor" opacity="0.8" font-family="Cairo" direction="rtl">الأحماض الأمينية</text>
+        </svg>`,
+      ch11_p3: () => `
+        <svg viewBox="0 0 420 185" class="w-full h-auto border border-espresso dark:border-night-border bg-beige-main dark:bg-night-main">
+          <rect x="20" y="14" width="380" height="46" fill="#dbeafe" stroke="#2c261f" stroke-width="2.5"/>
+          <text x="210" y="34" text-anchor="middle" font-size="11.5" font-weight="800" fill="#1e3a8a" font-family="Inter">PCT (PROXIMAL CONVOLUTED TUBULE)</text>
+          <text x="210" y="51" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1e3a8a" font-family="Cairo" direction="rtl">الأنبوب الملتوي القريب</text>
+          <rect x="20" y="124" width="380" height="46" fill="#fee2e2" stroke="#2c261f" stroke-width="2.5"/>
+          <text x="210" y="144" text-anchor="middle" font-size="11.5" font-weight="800" fill="#991b1b" font-family="Inter">PERITUBULAR CAPILLARY (BLOOD)</text>
+          <text x="210" y="161" text-anchor="middle" font-size="10.5" font-weight="700" fill="#991b1b" font-family="Cairo" direction="rtl">الشعيرات الدموية حول الأنابيب (الدم)</text>
+          <line x1="88" y1="60" x2="88" y2="112" stroke="#1f6e6c" stroke-width="4"/><polygon points="82,110 94,110 88,122" fill="#1f6e6c"/>
+          <text x="88" y="84" text-anchor="middle" font-size="9.5" font-weight="800" fill="#1f6e6c">100% GLUCOSE</text>
+          <text x="88" y="99" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1f6e6c" font-family="Cairo" direction="rtl">100% جلوكوز</text>
+          <line x1="210" y1="60" x2="210" y2="112" stroke="#1f6e6c" stroke-width="4"/><polygon points="204,110 216,110 210,122" fill="#1f6e6c"/>
+          <text x="210" y="84" text-anchor="middle" font-size="9.5" font-weight="800" fill="#1f6e6c">100% AMINO ACIDS</text>
+          <text x="210" y="99" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1f6e6c" font-family="Cairo" direction="rtl">100% أحماض أمينية</text>
+          <line x1="332" y1="60" x2="332" y2="112" stroke="#1f6e6c" stroke-width="4"/><polygon points="326,110 338,110 332,122" fill="#1f6e6c"/>
+          <text x="332" y="84" text-anchor="middle" font-size="9.5" font-weight="800" fill="#1f6e6c">65% Na+</text>
+          <text x="332" y="99" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1f6e6c" font-family="Cairo" direction="rtl">65% صوديوم</text>
+        </svg>`,
+      ch11_p4: () => `
+        <svg viewBox="0 0 420 185" class="w-full h-auto border border-espresso dark:border-night-border bg-beige-main dark:bg-night-main">
+          <rect x="20" y="14" width="380" height="46" fill="#fee2e2" stroke="#2c261f" stroke-width="2.5"/>
+          <text x="210" y="34" text-anchor="middle" font-size="11.5" font-weight="800" fill="#991b1b" font-family="Inter">BLOOD (EXCESS WASTES &amp; DRUGS)</text>
+          <text x="210" y="51" text-anchor="middle" font-size="10.5" font-weight="700" fill="#991b1b" font-family="Cairo" direction="rtl">الدم (الفضلات الزائدة والأدوية)</text>
+          <rect x="20" y="124" width="380" height="46" fill="#fef9c3" stroke="#2c261f" stroke-width="2.5"/>
+          <text x="210" y="144" text-anchor="middle" font-size="11.5" font-weight="800" fill="#854d0e" font-family="Inter">RENAL TUBULE (TO URINE)</text>
+          <text x="210" y="161" text-anchor="middle" font-size="10.5" font-weight="700" fill="#854d0e" font-family="Cairo" direction="rtl">الأنبوب الكلوي (إلى البول)</text>
+          <line x1="88" y1="60" x2="88" y2="112" stroke="#991b1b" stroke-width="4"/><polygon points="82,110 94,110 88,122" fill="#991b1b"/>
+          <text x="88" y="84" text-anchor="middle" font-size="9.5" font-weight="800" fill="#991b1b">H+ ION</text>
+          <text x="88" y="99" text-anchor="middle" font-size="9.5" font-weight="700" fill="#991b1b" font-family="Cairo" direction="rtl">أيون الهيدروجين</text>
+          <line x1="210" y1="60" x2="210" y2="112" stroke="#991b1b" stroke-width="4"/><polygon points="204,110 216,110 210,122" fill="#991b1b"/>
+          <text x="210" y="84" text-anchor="middle" font-size="9.5" font-weight="800" fill="#991b1b">CREATININE</text>
+          <text x="210" y="99" text-anchor="middle" font-size="9.5" font-weight="700" fill="#991b1b" font-family="Cairo" direction="rtl">الكرياتينين</text>
+          <line x1="332" y1="60" x2="332" y2="112" stroke="#991b1b" stroke-width="4"/><polygon points="326,110 338,110 332,122" fill="#991b1b"/>
+          <text x="332" y="84" text-anchor="middle" font-size="9.5" font-weight="800" fill="#991b1b">PENICILLIN</text>
+          <text x="332" y="99" text-anchor="middle" font-size="9.5" font-weight="700" fill="#991b1b" font-family="Cairo" direction="rtl">البنسلين</text>
+        </svg>`,
+      ch14_p1: () => `
+        <svg viewBox="0 0 420 180" class="w-full h-auto border border-espresso dark:border-night-border bg-beige-main dark:bg-night-main">
+          <line x1="24" y1="78" x2="396" y2="78" stroke="#2c261f" stroke-width="6"/>
+          <rect x="65" y="56" width="70" height="44" rx="6" fill="#3b4d71" stroke="#2c261f" stroke-width="2"/>
+          <text x="100" y="75" text-anchor="middle" font-size="9" font-weight="800" fill="#fff">MYELIN</text>
+          <text x="100" y="89" text-anchor="middle" font-size="9" font-weight="700" fill="#dbeafe" font-family="Cairo" direction="rtl">ميالين</text>
+          <rect x="175" y="56" width="70" height="44" rx="6" fill="#3b4d71" stroke="#2c261f" stroke-width="2"/>
+          <text x="210" y="75" text-anchor="middle" font-size="9" font-weight="800" fill="#fff">MYELIN</text>
+          <text x="210" y="89" text-anchor="middle" font-size="9" font-weight="700" fill="#dbeafe" font-family="Cairo" direction="rtl">ميالين</text>
+          <rect x="285" y="56" width="70" height="44" rx="6" fill="#3b4d71" stroke="#2c261f" stroke-width="2"/>
+          <text x="320" y="75" text-anchor="middle" font-size="9" font-weight="800" fill="#fff">MYELIN</text>
+          <text x="320" y="89" text-anchor="middle" font-size="9" font-weight="700" fill="#dbeafe" font-family="Cairo" direction="rtl">ميالين</text>
+          <path d="M45,50 Q100,6 155,50 Q210,6 265,50 Q320,6 375,50" fill="none" stroke="#d97706" stroke-width="4" stroke-dasharray="8,4"/>
+          <text x="210" y="132" text-anchor="middle" font-size="11" font-weight="800" fill="currentColor" font-family="Inter">SALTATORY CONDUCTION (NODES OF RANVIER)</text>
+          <text x="210" y="152" text-anchor="middle" font-size="11" font-weight="700" fill="currentColor" font-family="Cairo" direction="rtl">النقل القافز للسيال العصبي (عقد رانفييه)</text>
+        </svg>`,
+      ch14_p2: () => `
+        <svg viewBox="0 0 420 180" class="w-full h-auto border border-espresso dark:border-night-border bg-beige-main dark:bg-night-main">
+          <rect x="22" y="18" width="144" height="142" rx="8" fill="#dbeafe" stroke="#2c261f" stroke-width="2.5"/>
+          <text x="94" y="42" text-anchor="middle" font-size="10.5" font-weight="800" fill="#1e3a8a">AXON TERMINAL</text>
+          <text x="94" y="58" text-anchor="middle" font-size="10" font-weight="700" fill="#1e3a8a" font-family="Cairo" direction="rtl">نهاية المحور</text>
+          <circle cx="72" cy="98" r="12" fill="#d97706" stroke="#2c261f" stroke-width="2"/>
+          <circle cx="114" cy="114" r="12" fill="#d97706" stroke="#2c261f" stroke-width="2"/>
+          <rect x="166" y="18" width="88" height="142" fill="#e5e7eb" opacity="0.65"/>
+          <text x="210" y="86" text-anchor="middle" font-size="10.5" font-weight="800" fill="#2c261f">CLEFT</text>
+          <text x="210" y="104" text-anchor="middle" font-size="10" font-weight="700" fill="#2c261f" font-family="Cairo" direction="rtl">الشق التشابكي</text>
+          <rect x="254" y="18" width="144" height="142" rx="8" fill="#dcfce7" stroke="#2c261f" stroke-width="2.5"/>
+          <text x="326" y="42" text-anchor="middle" font-size="10.5" font-weight="800" fill="#166534">RECEPTORS</text>
+          <text x="326" y="58" text-anchor="middle" font-size="10" font-weight="700" fill="#166534" font-family="Cairo" direction="rtl">المستقبلات</text>
+          <text x="326" y="90" text-anchor="middle" font-size="10" font-weight="800" fill="#1f6e6c">Na+ IN (EPSP)</text>
+          <text x="326" y="105" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1f6e6c" font-family="Cairo" direction="rtl">دخول Na+ (استثارة)</text>
+          <text x="326" y="130" text-anchor="middle" font-size="10" font-weight="800" fill="#991b1b">K+ OUT (IPSP)</text>
+          <text x="326" y="145" text-anchor="middle" font-size="9.5" font-weight="700" fill="#991b1b" font-family="Cairo" direction="rtl">خروج K+ (تثبيط)</text>
+        </svg>`,
+      ch16_p1: () => `
+        <svg viewBox="0 0 420 180" class="w-full h-auto border border-espresso dark:border-night-border bg-beige-main dark:bg-night-main">
+          <rect x="18" y="46" width="106" height="62" fill="#3b4d71" stroke="#2c261f" stroke-width="2.5"/>
+          <text x="71" y="74" text-anchor="middle" font-size="10.5" font-weight="800" fill="#fff">PEPTIDE</text>
+          <text x="71" y="92" text-anchor="middle" font-size="10" font-weight="700" fill="#dbeafe" font-family="Cairo" direction="rtl">هرمون ببتيدي</text>
+          <line x1="146" y1="12" x2="146" y2="128" stroke="#2c261f" stroke-width="5"/>
+          <text x="146" y="148" text-anchor="middle" font-size="10" font-weight="800" fill="currentColor">MEMBRANE</text>
+          <text x="146" y="164" text-anchor="middle" font-size="9.5" font-weight="700" fill="currentColor" font-family="Cairo" direction="rtl">غشاء الخلية</text>
+          <rect x="172" y="48" width="104" height="58" fill="#d97706" stroke="#2c261f" stroke-width="2"/>
+          <text x="224" y="74" text-anchor="middle" font-size="10.5" font-weight="800" fill="#fff">ATP &rarr; cAMP</text>
+          <text x="224" y="92" text-anchor="middle" font-size="10" font-weight="700" fill="#fff" font-family="Cairo" direction="rtl">الرسول الثاني</text>
+          <line x1="276" y1="77" x2="298" y2="77" stroke="#2c261f" stroke-width="3"/>
+          <rect x="298" y="48" width="104" height="58" fill="#1f6e6c" stroke="#2c261f" stroke-width="2"/>
+          <text x="350" y="74" text-anchor="middle" font-size="10.5" font-weight="800" fill="#fff">ENZYMES</text>
+          <text x="350" y="92" text-anchor="middle" font-size="10" font-weight="700" fill="#ecfdf5" font-family="Cairo" direction="rtl">تنشيط الإنزيمات</text>
+        </svg>`,
+      ch16_p2: () => `
+        <svg viewBox="0 0 420 180" class="w-full h-auto border border-espresso dark:border-night-border bg-beige-main dark:bg-night-main">
+          <line x1="128" y1="12" x2="128" y2="164" stroke="#2c261f" stroke-width="3.5" stroke-dasharray="6,4"/>
+          <rect x="18" y="54" width="160" height="58" rx="4" fill="#6b21a8" stroke="#2c261f" stroke-width="2.5"/>
+          <text x="98" y="79" text-anchor="middle" font-size="9.5" font-weight="800" fill="#fff">STEROID (CHOLESTEROL)</text>
+          <text x="98" y="97" text-anchor="middle" font-size="9.5" font-weight="700" fill="#ede9fe" font-family="Cairo" direction="rtl">ستيرويد (كوليسترول)</text>
+          <line x1="178" y1="83" x2="218" y2="83" stroke="#2c261f" stroke-width="3"/>
+          <rect x="218" y="22" width="184" height="132" rx="10" fill="#ede9fe" stroke="#2c261f" stroke-width="2.5"/>
+          <text x="310" y="48" text-anchor="middle" font-size="11" font-weight="800" fill="#4c1d95">NUCLEUS: DNA</text>
+          <text x="310" y="64" text-anchor="middle" font-size="10" font-weight="700" fill="#4c1d95" font-family="Cairo" direction="rtl">النواة: الحمض النووي DNA</text>
+          <text x="310" y="92" text-anchor="middle" font-size="10" font-weight="700" fill="#5b21b6">mRNA &rarr; PROTEIN</text>
+          <text x="310" y="108" text-anchor="middle" font-size="9.5" font-weight="700" fill="#5b21b6" font-family="Cairo" direction="rtl">نسخ mRNA وبناء بروتين</text>
+          <text x="310" y="130" text-anchor="middle" font-size="9" font-weight="800" fill="#4c1d95">(SLOWER, LONGER)</text>
+          <text x="310" y="144" text-anchor="middle" font-size="9" font-weight="700" fill="#4c1d95" font-family="Cairo" direction="rtl">(أبطأ، وأطول أمداً)</text>
+        </svg>`,
+      ch17_p1: () => `
+        <svg viewBox="0 0 420 180" class="w-full h-auto border border-espresso dark:border-night-border bg-beige-main dark:bg-night-main">
+          <ellipse cx="105" cy="86" rx="38" ry="22" fill="#3b4d71" stroke="#2c261f" stroke-width="2.5"/>
+          <path d="M67,86 C67,72 84,66 100,66 L100,106 C84,106 67,100 67,86 Z" fill="#d97706" stroke="#2c261f" stroke-width="2"/>
+          <text x="95" y="28" text-anchor="middle" font-size="10" font-weight="800" fill="currentColor">ACROSOME (ENZYMES)</text>
+          <text x="95" y="45" text-anchor="middle" font-size="10" font-weight="700" fill="currentColor" font-family="Cairo" direction="rtl">الأكروسوم (إنزيمات هاضمة)</text>
+          <rect x="143" y="72" width="54" height="28" fill="#1f6e6c" stroke="#2c261f" stroke-width="2"/>
+          <text x="170" y="132" text-anchor="middle" font-size="9.5" font-weight="800" fill="currentColor">MITOCHONDRIA (ATP)</text>
+          <text x="170" y="148" text-anchor="middle" font-size="9.5" font-weight="700" fill="currentColor" font-family="Cairo" direction="rtl">الميتوكوندريا (طاقة)</text>
+          <path d="M197,86 Q242,58 287,86 T387,86" fill="none" stroke="#2c261f" stroke-width="5" stroke-linecap="round"/>
+          <text x="305" y="34" text-anchor="middle" font-size="10" font-weight="800" fill="currentColor">FLAGELLUM (TAIL)</text>
+          <text x="305" y="50" text-anchor="middle" font-size="10" font-weight="700" fill="currentColor" font-family="Cairo" direction="rtl">السوط (الذيل للحركة)</text>
+        </svg>`,
+      ch17_p2: () => `
+        <svg viewBox="0 0 420 180" class="w-full h-auto border border-espresso dark:border-night-border bg-beige-main dark:bg-night-main">
+          <circle cx="88" cy="88" r="46" fill="#fce7f3" stroke="#2c261f" stroke-width="2.5"/>
+          <text x="88" y="85" text-anchor="middle" font-size="11" font-weight="800" fill="#9d174d">OOCYTE (n)</text>
+          <text x="88" y="102" text-anchor="middle" font-size="10" font-weight="700" fill="#9d174d" font-family="Cairo" direction="rtl">البويضة (n)</text>
+          <text x="156" y="94" text-anchor="middle" font-size="22" font-weight="900" fill="currentColor">+</text>
+          <circle cx="212" cy="88" r="34" fill="#dbeafe" stroke="#2c261f" stroke-width="2.5"/>
+          <text x="212" y="85" text-anchor="middle" font-size="10" font-weight="800" fill="#1e3a8a">SPERM (n)</text>
+          <text x="212" y="101" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1e3a8a" font-family="Cairo" direction="rtl">حيوان منوي</text>
+          <text x="268" y="94" text-anchor="middle" font-size="22" font-weight="900" fill="currentColor">=</text>
+          <circle cx="338" cy="88" r="46" fill="#dcfce7" stroke="#2c261f" stroke-width="2.5"/>
+          <text x="338" y="80" text-anchor="middle" font-size="10.5" font-weight="800" fill="#14532d">ZYGOTE</text>
+          <text x="338" y="94" text-anchor="middle" font-size="10" font-weight="800" fill="#14532d">(2n=46)</text>
+          <text x="338" y="110" text-anchor="middle" font-size="10" font-weight="700" fill="#14532d" font-family="Cairo" direction="rtl">اللاقحة (2n)</text>
+        </svg>`,
+      ch19_p1: () => `
+        <svg viewBox="0 0 420 180" class="w-full h-auto border border-espresso dark:border-night-border bg-beige-main dark:bg-night-main">
+          <line x1="210" y1="36" x2="210" y2="128" stroke="#991b1b" stroke-width="3" stroke-dasharray="6,4"/>
+          <text x="210" y="18" text-anchor="middle" font-size="10" font-weight="800" fill="#991b1b">METAPHASE PLATE</text>
+          <text x="210" y="32" text-anchor="middle" font-size="9.5" font-weight="700" fill="#991b1b" font-family="Cairo" direction="rtl">الصفيحة الاستوائية</text>
+          <path d="M178,52 L242,74 M242,52 L178,74" stroke="#3b4d71" stroke-width="7" stroke-linecap="round"/>
+          <path d="M178,94 L242,116 M242,94 L178,116" stroke="#1f6e6c" stroke-width="7" stroke-linecap="round"/>
+          <circle cx="210" cy="63" r="6" fill="#d97706" stroke="#2c261f" stroke-width="2"/>
+          <circle cx="210" cy="105" r="6" fill="#d97706" stroke="#2c261f" stroke-width="2"/>
+          <text x="210" y="148" text-anchor="middle" font-size="10.5" font-weight="800" fill="currentColor" font-family="Inter">CHROMOSOMES ALIGN AT EQUATOR</text>
+          <text x="210" y="166" text-anchor="middle" font-size="10.5" font-weight="700" fill="currentColor" font-family="Cairo" direction="rtl">تصطف الكروموسومات عند خط الاستواء</text>
+        </svg>`,
+      ch19_p2: () => `
+        <svg viewBox="0 0 420 180" class="w-full h-auto border border-espresso dark:border-night-border bg-beige-main dark:bg-night-main">
+          <text x="210" y="20" text-anchor="middle" font-size="11" font-weight="800" fill="currentColor" font-family="Inter">CROSSING-OVER (PROPHASE I)</text>
+          <text x="210" y="36" text-anchor="middle" font-size="10.5" font-weight="700" fill="currentColor" font-family="Cairo" direction="rtl">العبور الوراثي (الطور التمهيدي الأول)</text>
+          <path d="M98,54 L172,110 M172,54 L98,110" stroke="#3b4d71" stroke-width="9" stroke-linecap="round"/>
+          <path d="M248,54 L322,110 M322,54 L248,110" stroke="#991b1b" stroke-width="9" stroke-linecap="round"/>
+          <line x1="170" y1="82" x2="250" y2="82" stroke="#d97706" stroke-width="5"/>
+          <text x="210" y="145" text-anchor="middle" font-size="10.5" font-weight="800" fill="#1f6e6c">GENETIC VARIATION CREATED</text>
+          <text x="210" y="162" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1f6e6c" font-family="Cairo" direction="rtl">يحدث تنوعاً وراثياً بين الأمشاج</text>
+        </svg>`,
+      ch22_p1: () => `
+        <svg viewBox="0 0 420 180" class="w-full h-auto border border-espresso dark:border-night-border bg-beige-main dark:bg-night-main">
+          <path d="M20,48 Q90,14 160,48 L205,84" fill="none" stroke="#3b4d71" stroke-width="6"/>
+          <path d="M20,120 Q90,154 160,120 L205,84" fill="none" stroke="#3b4d71" stroke-width="6"/>
+          <polygon points="190,64 224,84 190,104" fill="#d97706" stroke="#2c261f" stroke-width="2"/>
+          <text x="190" y="145" text-anchor="middle" font-size="10" font-weight="800" fill="currentColor">HELICASE UNZIPS</text>
+          <text x="190" y="161" text-anchor="middle" font-size="9.5" font-weight="700" fill="currentColor" font-family="Cairo" direction="rtl">الهيليكاز يفك اللولب</text>
+          <line x1="224" y1="68" x2="396" y2="44" stroke="#1f6e6c" stroke-width="5"/>
+          <text x="310" y="24" text-anchor="middle" font-size="9.5" font-weight="800" fill="#1f6e6c">LEADING STRAND</text>
+          <text x="310" y="38" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1f6e6c" font-family="Cairo" direction="rtl">الشريط القائد (مستمر)</text>
+          <line x1="224" y1="100" x2="396" y2="124" stroke="#991b1b" stroke-width="5" stroke-dasharray="18,8"/>
+          <text x="310" y="145" text-anchor="middle" font-size="9.5" font-weight="800" fill="#991b1b">LAGGING (OKAZAKI)</text>
+          <text x="310" y="161" text-anchor="middle" font-size="9.5" font-weight="700" fill="#991b1b" font-family="Cairo" direction="rtl">المتأخر (قطع أوكازاكي)</text>
+        </svg>`,
+      ch22_p2: () => `
+        <svg viewBox="0 0 420 180" class="w-full h-auto border border-espresso dark:border-night-border bg-beige-main dark:bg-night-main">
+          <rect x="24" y="24" width="104" height="96" rx="6" fill="#dbeafe" stroke="#2c261f" stroke-width="2.5"/>
+          <text x="76" y="68" text-anchor="middle" font-size="11" font-weight="800" fill="#1e3a8a">E SITE</text>
+          <text x="76" y="88" text-anchor="middle" font-size="10" font-weight="700" fill="#1e3a8a" font-family="Cairo" direction="rtl">موقع الخروج</text>
+          <rect x="158" y="24" width="104" height="96" rx="6" fill="#dcfce7" stroke="#2c261f" stroke-width="2.5"/>
+          <text x="210" y="68" text-anchor="middle" font-size="11" font-weight="800" fill="#14532d">P SITE</text>
+          <text x="210" y="88" text-anchor="middle" font-size="10" font-weight="700" fill="#14532d" font-family="Cairo" direction="rtl">موقع الببتيد</text>
+          <rect x="292" y="24" width="104" height="96" rx="6" fill="#fef3c7" stroke="#2c261f" stroke-width="2.5"/>
+          <text x="344" y="68" text-anchor="middle" font-size="11" font-weight="800" fill="#78350f">A SITE</text>
+          <text x="344" y="88" text-anchor="middle" font-size="10" font-weight="700" fill="#78350f" font-family="Cairo" direction="rtl">موقع الأحماض الأمينية</text>
+          <text x="210" y="145" text-anchor="middle" font-size="10.5" font-weight="800" fill="currentColor" font-family="Inter">RIBOSOME FACTORY: AUG &rarr; PROTEIN</text>
+          <text x="210" y="163" text-anchor="middle" font-size="10.5" font-weight="700" fill="currentColor" font-family="Cairo" direction="rtl">مصنع الريبوسوم: AUG &larr; بروتين</text>
+        </svg>`,
+      ch19_mitosis_full: () => `
+        <svg viewBox="0 0 920 265" class="w-full h-auto border border-espresso dark:border-night-border bg-beige-main dark:bg-night-main">
+          <rect x="0" y="0" width="920" height="42" fill="#2c261f"/>
+          <text x="460" y="18" text-anchor="middle" font-size="12.5" font-weight="800" fill="#fbf8f3" font-family="Inter" letter-spacing="0.5">MITOSIS: ONE DIVISION &rarr; 2 IDENTICAL DIPLOID (2n) CELLS</text>
+          <text x="460" y="35" text-anchor="middle" font-size="11.5" font-weight="700" fill="#ebe4d8" font-family="Cairo" direction="rtl">الانقسام المتساوي: انقسام واحد &larr; خليتان متطابقتان ثنائيتا المجموعة (2n)</text>
+
+          <g transform="translate(14, 52)">
+            <rect x="0" y="0" width="166" height="198" rx="4" fill="none" stroke="#a89c8a" stroke-width="1.5" stroke-dasharray="4,3"/>
+            <text x="83" y="18" text-anchor="middle" font-size="10.5" font-weight="800" fill="#2c261f" font-family="Inter">1. INTERPHASE</text>
+            <text x="83" y="33" text-anchor="middle" font-size="10" font-weight="700" fill="#5c5245" font-family="Cairo" direction="rtl">الطور البيني (S)</text>
+            <circle cx="83" cy="96" r="46" fill="#fbf8f3" stroke="#2c261f" stroke-width="2.2"/>
+            <circle cx="83" cy="96" r="28" fill="#ebe4d8" stroke="#5c5245" stroke-width="1.8"/>
+            <path d="M68,88 C75,78 90,82 88,92 C86,102 72,98 76,108 C80,114 96,108 98,98" fill="none" stroke="#3b4d71" stroke-width="2.2" stroke-linecap="round"/>
+            <path d="M64,100 C72,110 82,102 86,86 C89,78 98,84 95,94" fill="none" stroke="#991b1b" stroke-width="2.2" stroke-linecap="round"/>
+            <circle cx="52" cy="70" r="4" fill="#d97706"/><circle cx="60" cy="64" r="4" fill="#d97706"/>
+            <text x="83" y="159" text-anchor="middle" font-size="9.5" font-weight="700" fill="currentColor">DNA replicated (2n)</text>
+            <text x="83" y="174" text-anchor="middle" font-size="9.5" font-weight="600" fill="currentColor" font-family="Cairo" direction="rtl">تضاعف المادة الوراثية</text>
+            <text x="83" y="189" text-anchor="middle" font-size="9" font-weight="600" fill="#5c5245">Nuclear envelope intact</text>
+          </g>
+          <polygon points="184,148 194,148 194,142 204,151 194,160 194,154 184,154" fill="#2c261f"/>
+
+          <g transform="translate(206, 52)">
+            <rect x="0" y="0" width="166" height="198" rx="4" fill="none" stroke="#a89c8a" stroke-width="1.5" stroke-dasharray="4,3"/>
+            <text x="83" y="18" text-anchor="middle" font-size="10.5" font-weight="800" fill="#2c261f" font-family="Inter">2. PROPHASE</text>
+            <text x="83" y="33" text-anchor="middle" font-size="10" font-weight="700" fill="#5c5245" font-family="Cairo" direction="rtl">الطور التمهيدي</text>
+            <circle cx="83" cy="96" r="46" fill="#fbf8f3" stroke="#2c261f" stroke-width="2.2"/>
+            <circle cx="83" cy="96" r="30" fill="none" stroke="#5c5245" stroke-width="1.6" stroke-dasharray="5,4"/>
+            <circle cx="44" cy="96" r="4.5" fill="#d97706"/><circle cx="122" cy="96" r="4.5" fill="#d97706"/>
+            <line x1="48" y1="96" x2="72" y2="80" stroke="#a89c8a" stroke-width="1.2"/><line x1="48" y1="96" x2="72" y2="112" stroke="#a89c8a" stroke-width="1.2"/>
+            <line x1="118" y1="96" x2="94" y2="80" stroke="#a89c8a" stroke-width="1.2"/><line x1="118" y1="96" x2="94" y2="112" stroke="#a89c8a" stroke-width="1.2"/>
+            <g transform="translate(72,82) rotate(-15)"><path d="M-6,-9 L6,9 M6,-9 L-6,9" stroke="#3b4d71" stroke-width="3.6" stroke-linecap="round"/><circle cx="0" cy="0" r="2.3" fill="#d97706"/></g>
+            <g transform="translate(94,108) rotate(20)"><path d="M-6,-9 L6,9 M6,-9 L-6,9" stroke="#991b1b" stroke-width="3.6" stroke-linecap="round"/><circle cx="0" cy="0" r="2.3" fill="#d97706"/></g>
+            <text x="83" y="159" text-anchor="middle" font-size="9.5" font-weight="700" fill="currentColor">Chromosomes condense</text>
+            <text x="83" y="174" text-anchor="middle" font-size="9.5" font-weight="600" fill="currentColor" font-family="Cairo" direction="rtl">تكثف الكروموسومات وتكون المغزل</text>
+            <text x="83" y="189" text-anchor="middle" font-size="9" font-weight="600" fill="#5c5245">Spindle forms, nucleus breaks</text>
+          </g>
+          <polygon points="376,148 386,148 386,142 396,151 386,160 386,154 376,154" fill="#2c261f"/>
+
+          <g transform="translate(398, 52)">
+            <rect x="0" y="0" width="166" height="198" rx="4" fill="none" stroke="#a89c8a" stroke-width="1.5" stroke-dasharray="4,3"/>
+            <text x="83" y="18" text-anchor="middle" font-size="10.5" font-weight="800" fill="#2c261f" font-family="Inter">3. METAPHASE</text>
+            <text x="83" y="33" text-anchor="middle" font-size="10" font-weight="700" fill="#5c5245" font-family="Cairo" direction="rtl">الطور الاستوائي</text>
+            <circle cx="83" cy="96" r="46" fill="#fbf8f3" stroke="#2c261f" stroke-width="2.2"/>
+            <line x1="83" y1="52" x2="83" y2="140" stroke="#991b1b" stroke-width="1.5" stroke-dasharray="4,3"/>
+            <circle cx="42" cy="96" r="4.5" fill="#d97706"/><circle cx="124" cy="96" r="4.5" fill="#d97706"/>
+            <line x1="46" y1="96" x2="83" y2="79" stroke="#5c5245" stroke-width="1.3"/><line x1="46" y1="96" x2="83" y2="113" stroke="#5c5245" stroke-width="1.3"/>
+            <line x1="120" y1="96" x2="83" y2="79" stroke="#5c5245" stroke-width="1.3"/><line x1="120" y1="96" x2="83" y2="113" stroke="#5c5245" stroke-width="1.3"/>
+            <g transform="translate(83,79)"><path d="M-7,-9 L7,9 M7,-9 L-7,9" stroke="#3b4d71" stroke-width="3.6" stroke-linecap="round"/><circle cx="0" cy="0" r="2.5" fill="#d97706"/></g>
+            <g transform="translate(83,113)"><path d="M-7,-9 L7,9 M7,-9 L-7,9" stroke="#991b1b" stroke-width="3.6" stroke-linecap="round"/><circle cx="0" cy="0" r="2.5" fill="#d97706"/></g>
+            <text x="83" y="159" text-anchor="middle" font-size="9.5" font-weight="700" fill="currentColor">Align at metaphase plate</text>
+            <text x="83" y="174" text-anchor="middle" font-size="9.5" font-weight="600" fill="currentColor" font-family="Cairo" direction="rtl">الاصطفاف عند خط الاستواء</text>
+            <text x="83" y="189" text-anchor="middle" font-size="9" font-weight="600" fill="#5c5245">Single file at equator</text>
+          </g>
+          <polygon points="568,148 578,148 578,142 588,151 578,160 578,154 568,154" fill="#2c261f"/>
+
+          <g transform="translate(590, 52)">
+            <rect x="0" y="0" width="144" height="198" rx="4" fill="none" stroke="#a89c8a" stroke-width="1.5" stroke-dasharray="4,3"/>
+            <text x="72" y="18" text-anchor="middle" font-size="10.5" font-weight="800" fill="#2c261f" font-family="Inter">4. ANAPHASE</text>
+            <text x="72" y="33" text-anchor="middle" font-size="10" font-weight="700" fill="#5c5245" font-family="Cairo" direction="rtl">الطور الانفصالي</text>
+            <ellipse cx="72" cy="96" rx="58" ry="42" fill="#fbf8f3" stroke="#2c261f" stroke-width="2.2"/>
+            <circle cx="26" cy="96" r="4" fill="#d97706"/><circle cx="118" cy="96" r="4" fill="#d97706"/>
+            <line x1="30" y1="96" x2="54" y2="80" stroke="#5c5245" stroke-width="1.3"/><line x1="30" y1="96" x2="54" y2="112" stroke="#5c5245" stroke-width="1.3"/>
+            <line x1="114" y1="96" x2="90" y2="80" stroke="#5c5245" stroke-width="1.3"/><line x1="114" y1="96" x2="90" y2="112" stroke="#5c5245" stroke-width="1.3"/>
+            <path d="M58,72 L48,80 L58,88" fill="none" stroke="#3b4d71" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M58,104 L48,112 L58,120" fill="none" stroke="#991b1b" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M86,72 L96,80 L86,88" fill="none" stroke="#3b4d71" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M86,104 L96,112 L86,120" fill="none" stroke="#991b1b" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+            <text x="72" y="159" text-anchor="middle" font-size="9.5" font-weight="700" fill="currentColor">Sister chromatids split</text>
+            <text x="72" y="174" text-anchor="middle" font-size="9.5" font-weight="600" fill="currentColor" font-family="Cairo" direction="rtl">انفصال الكروماتيدات الشقيقة</text>
+            <text x="72" y="189" text-anchor="middle" font-size="9" font-weight="600" fill="#5c5245">Pulled to opposite poles</text>
+          </g>
+          <polygon points="738,148 748,148 748,142 758,151 748,160 748,154 738,154" fill="#2c261f"/>
+
+          <g transform="translate(760, 52)">
+            <rect x="0" y="0" width="146" height="198" rx="4" fill="none" stroke="#a89c8a" stroke-width="1.5" stroke-dasharray="4,3"/>
+            <text x="73" y="18" text-anchor="middle" font-size="10.5" font-weight="800" fill="#1f6e6c" font-family="Inter">5. TELOPHASE</text>
+            <text x="73" y="33" text-anchor="middle" font-size="10" font-weight="700" fill="#1f6e6c" font-family="Cairo" direction="rtl">النهائي والسيتوبلازمي</text>
+            <circle cx="43" cy="96" r="32" fill="#f0fdf4" stroke="#2c261f" stroke-width="2.2"/>
+            <circle cx="103" cy="96" r="32" fill="#f0fdf4" stroke="#2c261f" stroke-width="2.2"/>
+            <circle cx="43" cy="96" r="18" fill="#ebe4d8" stroke="#5c5245" stroke-width="1.5"/>
+            <circle cx="103" cy="96" r="18" fill="#ebe4d8" stroke="#5c5245" stroke-width="1.5"/>
+            <line x1="36" y1="90" x2="50" y2="96" stroke="#3b4d71" stroke-width="3" stroke-linecap="round"/>
+            <line x1="36" y1="104" x2="50" y2="98" stroke="#991b1b" stroke-width="3" stroke-linecap="round"/>
+            <line x1="96" y1="90" x2="110" y2="96" stroke="#3b4d71" stroke-width="3" stroke-linecap="round"/>
+            <line x1="96" y1="104" x2="110" y2="98" stroke="#991b1b" stroke-width="3" stroke-linecap="round"/>
+            <text x="73" y="159" text-anchor="middle" font-size="9.5" font-weight="800" fill="#1f6e6c">2 Identical Cells (2n)</text>
+            <text x="73" y="174" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1f6e6c" font-family="Cairo" direction="rtl">خليتان متطابقتان (2n)</text>
+            <text x="73" y="189" text-anchor="middle" font-size="9" font-weight="600" fill="#5c5245">Cleavage furrow splits</text>
+          </g>
+        </svg>`,
+      ch19_meiosis1_full: () => `
+        <svg viewBox="0 0 920 270" class="w-full h-auto border border-espresso dark:border-night-border bg-beige-main dark:bg-night-main">
+          <rect x="0" y="0" width="920" height="42" fill="#1f6e6c"/>
+          <text x="460" y="18" text-anchor="middle" font-size="12.5" font-weight="800" fill="#ffffff" font-family="Inter" letter-spacing="0.5">MEIOSIS I (REDUCTION DIVISION): SEPARATING HOMOLOGOUS CHROMOSOMES</text>
+          <text x="460" y="35" text-anchor="middle" font-size="11.5" font-weight="700" fill="#ccfbf1" font-family="Cairo" direction="rtl">الانقسام المنصف الأول (اختزالي): فصل الكروموسومات المتماثلة وتقليص العدد إلى (n)</text>
+
+          <g transform="translate(18, 52)">
+            <rect x="0" y="0" width="204" height="202" rx="4" fill="none" stroke="#a89c8a" stroke-width="1.5" stroke-dasharray="4,3"/>
+            <text x="102" y="18" text-anchor="middle" font-size="10.5" font-weight="800" fill="#1f6e6c" font-family="Inter">1. PROPHASE I</text>
+            <text x="102" y="33" text-anchor="middle" font-size="10" font-weight="700" fill="#1f6e6c" font-family="Cairo" direction="rtl">الطور التمهيدي الأول</text>
+            <circle cx="102" cy="98" r="49" fill="#fbf8f3" stroke="#2c261f" stroke-width="2.2"/>
+            <circle cx="102" cy="98" r="34" fill="none" stroke="#1f6e6c" stroke-width="1.6" stroke-dasharray="4,4"/>
+            <g transform="translate(88,98)"><path d="M-8,-18 L8,18 M8,-18 L-8,18" stroke="#3b4d71" stroke-width="4" stroke-linecap="round"/><path d="M5,11 L8,18" stroke="#991b1b" stroke-width="4" stroke-linecap="round"/><circle cx="0" cy="0" r="2.6" fill="#d97706"/></g>
+            <g transform="translate(116,98)"><path d="M-8,-18 L8,18 M8,-18 L-8,18" stroke="#991b1b" stroke-width="4" stroke-linecap="round"/><path d="M-5,11 L-8,18" stroke="#3b4d71" stroke-width="4" stroke-linecap="round"/><circle cx="0" cy="0" r="2.6" fill="#d97706"/></g>
+            <circle cx="102" cy="112" r="5" fill="#d97706" opacity="0.85"/>
+            <text x="102" y="164" text-anchor="middle" font-size="9.5" font-weight="800" fill="#b45309">Synapsis &amp; Crossing-Over</text>
+            <text x="102" y="179" text-anchor="middle" font-size="9.5" font-weight="700" fill="#b45309" font-family="Cairo" direction="rtl">التصالب والعبور الوراثي</text>
+            <text x="102" y="194" text-anchor="middle" font-size="9" font-weight="600" fill="#5c5245">Homologous pairs form tetrads</text>
+          </g>
+          <polygon points="227,150 237,150 237,144 247,153 237,162 237,156 227,156" fill="#1f6e6c"/>
+
+          <g transform="translate(252, 52)">
+            <rect x="0" y="0" width="204" height="202" rx="4" fill="none" stroke="#a89c8a" stroke-width="1.5" stroke-dasharray="4,3"/>
+            <text x="102" y="18" text-anchor="middle" font-size="10.5" font-weight="800" fill="#1f6e6c" font-family="Inter">2. METAPHASE I</text>
+            <text x="102" y="33" text-anchor="middle" font-size="10" font-weight="700" fill="#1f6e6c" font-family="Cairo" direction="rtl">الطور الاستوائي الأول</text>
+            <circle cx="102" cy="98" r="49" fill="#fbf8f3" stroke="#2c261f" stroke-width="2.2"/>
+            <line x1="102" y1="50" x2="102" y2="146" stroke="#991b1b" stroke-width="1.5" stroke-dasharray="4,3"/>
+            <circle cx="58" cy="98" r="4.5" fill="#d97706"/><circle cx="146" cy="98" r="4.5" fill="#d97706"/>
+            <line x1="62" y1="98" x2="88" y2="98" stroke="#5c5245" stroke-width="1.4"/><line x1="142" y1="98" x2="116" y2="98" stroke="#5c5245" stroke-width="1.4"/>
+            <g transform="translate(88,98)"><path d="M-7,-17 L7,17 M7,-17 L-7,17" stroke="#3b4d71" stroke-width="4" stroke-linecap="round"/><path d="M4,10 L7,17" stroke="#991b1b" stroke-width="4" stroke-linecap="round"/><circle cx="0" cy="0" r="2.6" fill="#d97706"/></g>
+            <g transform="translate(116,98)"><path d="M-7,-17 L7,17 M7,-17 L-7,17" stroke="#991b1b" stroke-width="4" stroke-linecap="round"/><path d="M-4,10 L-7,17" stroke="#3b4d71" stroke-width="4" stroke-linecap="round"/><circle cx="0" cy="0" r="2.6" fill="#d97706"/></g>
+            <text x="102" y="164" text-anchor="middle" font-size="9.5" font-weight="700" fill="currentColor">Pairs align at equator</text>
+            <text x="102" y="179" text-anchor="middle" font-size="9.5" font-weight="600" fill="currentColor" font-family="Cairo" direction="rtl">اصطفاف الأزواج (توزيع مستقل)</text>
+            <text x="102" y="194" text-anchor="middle" font-size="9" font-weight="600" fill="#5c5245">Independent assortment</text>
+          </g>
+          <polygon points="461,150 471,150 471,144 481,153 471,162 471,156 461,156" fill="#1f6e6c"/>
+
+          <g transform="translate(486, 52)">
+            <rect x="0" y="0" width="204" height="202" rx="4" fill="none" stroke="#a89c8a" stroke-width="1.5" stroke-dasharray="4,3"/>
+            <text x="102" y="18" text-anchor="middle" font-size="10.5" font-weight="800" fill="#1f6e6c" font-family="Inter">3. ANAPHASE I</text>
+            <text x="102" y="33" text-anchor="middle" font-size="10" font-weight="700" fill="#1f6e6c" font-family="Cairo" direction="rtl">الطور الانفصالي الأول</text>
+            <ellipse cx="102" cy="98" rx="64" ry="44" fill="#fbf8f3" stroke="#2c261f" stroke-width="2.2"/>
+            <circle cx="46" cy="98" r="4.5" fill="#d97706"/><circle cx="158" cy="98" r="4.5" fill="#d97706"/>
+            <line x1="50" y1="98" x2="72" y2="98" stroke="#5c5245" stroke-width="1.5"/><line x1="154" y1="98" x2="132" y2="98" stroke="#5c5245" stroke-width="1.5"/>
+            <g transform="translate(74,98)"><path d="M-7,-17 L7,17 M7,-17 L-7,17" stroke="#3b4d71" stroke-width="4" stroke-linecap="round"/><path d="M4,10 L7,17" stroke="#991b1b" stroke-width="4" stroke-linecap="round"/><circle cx="0" cy="0" r="2.6" fill="#d97706"/></g>
+            <g transform="translate(130,98)"><path d="M-7,-17 L7,17 M7,-17 L-7,17" stroke="#991b1b" stroke-width="4" stroke-linecap="round"/><path d="M-4,10 L-7,17" stroke="#3b4d71" stroke-width="4" stroke-linecap="round"/><circle cx="0" cy="0" r="2.6" fill="#d97706"/></g>
+            <text x="102" y="164" text-anchor="middle" font-size="9.5" font-weight="700" fill="currentColor">Homologs separate</text>
+            <text x="102" y="179" text-anchor="middle" font-size="9.5" font-weight="600" fill="currentColor" font-family="Cairo" direction="rtl">انفصال الكروموسومات المتماثلة</text>
+            <text x="102" y="194" text-anchor="middle" font-size="9" font-weight="600" fill="#5c5245">Sister chromatids stay joined</text>
+          </g>
+          <polygon points="695,150 705,150 705,144 715,153 705,162 705,156 695,156" fill="#1f6e6c"/>
+
+          <g transform="translate(720, 52)">
+            <rect x="0" y="0" width="182" height="202" rx="4" fill="none" stroke="#a89c8a" stroke-width="1.5" stroke-dasharray="4,3"/>
+            <text x="91" y="18" text-anchor="middle" font-size="10.5" font-weight="800" fill="#1f6e6c" font-family="Inter">4. TELOPHASE I</text>
+            <text x="91" y="33" text-anchor="middle" font-size="10" font-weight="700" fill="#1f6e6c" font-family="Cairo" direction="rtl">النهائي الأول</text>
+            <circle cx="52" cy="98" r="35" fill="#ecfdf5" stroke="#2c261f" stroke-width="2.2"/>
+            <circle cx="130" cy="98" r="35" fill="#fef2f2" stroke="#2c261f" stroke-width="2.2"/>
+            <g transform="translate(52,98)"><path d="M-7,-14 L7,14 M7,-14 L-7,14" stroke="#3b4d71" stroke-width="3.6" stroke-linecap="round"/><path d="M4,8 L7,14" stroke="#991b1b" stroke-width="3.6" stroke-linecap="round"/><circle cx="0" cy="0" r="2.2" fill="#d97706"/></g>
+            <g transform="translate(130,98)"><path d="M-7,-14 L7,14 M7,-14 L-7,14" stroke="#991b1b" stroke-width="3.6" stroke-linecap="round"/><path d="M-4,8 L-7,14" stroke="#3b4d71" stroke-width="3.6" stroke-linecap="round"/><circle cx="0" cy="0" r="2.2" fill="#d97706"/></g>
+            <text x="91" y="164" text-anchor="middle" font-size="9.5" font-weight="800" fill="#1f6e6c">2 Haploid Cells (n)</text>
+            <text x="91" y="179" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1f6e6c" font-family="Cairo" direction="rtl">خليتان أحاديتان (n)</text>
+            <text x="91" y="194" text-anchor="middle" font-size="9" font-weight="600" fill="#5c5245">Chromosomes still duplicated</text>
+          </g>
+        </svg>`,
+      ch19_meiosis2_full: () => `
+        <svg viewBox="0 0 920 278" class="w-full h-auto border border-espresso dark:border-night-border bg-beige-main dark:bg-night-main">
+          <rect x="0" y="0" width="920" height="42" fill="#7c2d12"/>
+          <text x="460" y="18" text-anchor="middle" font-size="12.5" font-weight="800" fill="#ffffff" font-family="Inter" letter-spacing="0.5">MEIOSIS II: SEPARATING SISTER CHROMATIDS &rarr; 4 UNIQUE HAPLOID (n) GAMETES</text>
+          <text x="460" y="35" text-anchor="middle" font-size="11.5" font-weight="700" fill="#ffedd5" font-family="Cairo" direction="rtl">الانقسام المنصف الثاني: فصل الكروماتيدات الشقيقة &larr; 4 أمشاج أحادية مختلفة وراثياً (n)</text>
+
+          <g transform="translate(18, 52)">
+            <rect x="0" y="0" width="204" height="210" rx="4" fill="none" stroke="#a89c8a" stroke-width="1.5" stroke-dasharray="4,3"/>
+            <text x="102" y="18" text-anchor="middle" font-size="10.5" font-weight="800" fill="#7c2d12" font-family="Inter">1. PROPHASE II</text>
+            <text x="102" y="33" text-anchor="middle" font-size="10" font-weight="700" fill="#7c2d12" font-family="Cairo" direction="rtl">الطور التمهيدي الثاني</text>
+            <circle cx="102" cy="74" r="28" fill="#ecfdf5" stroke="#2c261f" stroke-width="2"/>
+            <g transform="translate(102,74)"><path d="M-5,-11 L5,11 M5,-11 L-5,11" stroke="#3b4d71" stroke-width="3.2" stroke-linecap="round"/><path d="M3,6 L5,11" stroke="#991b1b" stroke-width="3.2" stroke-linecap="round"/></g>
+            <circle cx="102" cy="136" r="28" fill="#fef2f2" stroke="#2c261f" stroke-width="2"/>
+            <g transform="translate(102,136)"><path d="M-5,-11 L5,11 M5,-11 L-5,11" stroke="#991b1b" stroke-width="3.2" stroke-linecap="round"/><path d="M-3,6 L-5,11" stroke="#3b4d71" stroke-width="3.2" stroke-linecap="round"/></g>
+            <text x="102" y="181" text-anchor="middle" font-size="9.5" font-weight="700" fill="currentColor">Spindle reforms (2 cells)</text>
+            <text x="102" y="196" text-anchor="middle" font-size="9.5" font-weight="600" fill="currentColor" font-family="Cairo" direction="rtl">إعادة تكوّن خيوط المغزل</text>
+          </g>
+          <polygon points="227,150 237,150 237,144 247,153 237,162 237,156 227,156" fill="#7c2d12"/>
+
+          <g transform="translate(252, 52)">
+            <rect x="0" y="0" width="204" height="210" rx="4" fill="none" stroke="#a89c8a" stroke-width="1.5" stroke-dasharray="4,3"/>
+            <text x="102" y="18" text-anchor="middle" font-size="10.5" font-weight="800" fill="#7c2d12" font-family="Inter">2. METAPHASE II</text>
+            <text x="102" y="33" text-anchor="middle" font-size="10" font-weight="700" fill="#7c2d12" font-family="Cairo" direction="rtl">الطور الاستوائي الثاني</text>
+            <circle cx="102" cy="74" r="28" fill="#ecfdf5" stroke="#2c261f" stroke-width="2"/>
+            <line x1="102" y1="47" x2="102" y2="101" stroke="#991b1b" stroke-width="1.2" stroke-dasharray="3,2"/>
+            <line x1="78" y1="74" x2="126" y2="74" stroke="#5c5245" stroke-width="1.2"/>
+            <g transform="translate(102,74)"><path d="M-5,-11 L5,11 M5,-11 L-5,11" stroke="#3b4d71" stroke-width="3.2" stroke-linecap="round"/><path d="M3,6 L5,11" stroke="#991b1b" stroke-width="3.2" stroke-linecap="round"/><circle cx="0" cy="0" r="2" fill="#d97706"/></g>
+            <circle cx="102" cy="136" r="28" fill="#fef2f2" stroke="#2c261f" stroke-width="2"/>
+            <line x1="102" y1="109" x2="102" y2="163" stroke="#991b1b" stroke-width="1.2" stroke-dasharray="3,2"/>
+            <line x1="78" y1="136" x2="126" y2="136" stroke="#5c5245" stroke-width="1.2"/>
+            <g transform="translate(102,136)"><path d="M-5,-11 L5,11 M5,-11 L-5,11" stroke="#991b1b" stroke-width="3.2" stroke-linecap="round"/><path d="M-3,6 L-5,11" stroke="#3b4d71" stroke-width="3.2" stroke-linecap="round"/><circle cx="0" cy="0" r="2" fill="#d97706"/></g>
+            <text x="102" y="181" text-anchor="middle" font-size="9.5" font-weight="700" fill="currentColor">Align individually at equator</text>
+            <text x="102" y="196" text-anchor="middle" font-size="9.5" font-weight="600" fill="currentColor" font-family="Cairo" direction="rtl">الاصطفاف فرادى عند الوسط</text>
+          </g>
+          <polygon points="461,150 471,150 471,144 481,153 471,162 471,156 461,156" fill="#7c2d12"/>
+
+          <g transform="translate(486, 52)">
+            <rect x="0" y="0" width="204" height="210" rx="4" fill="none" stroke="#a89c8a" stroke-width="1.5" stroke-dasharray="4,3"/>
+            <text x="102" y="18" text-anchor="middle" font-size="10.5" font-weight="800" fill="#7c2d12" font-family="Inter">3. ANAPHASE II</text>
+            <text x="102" y="33" text-anchor="middle" font-size="10" font-weight="700" fill="#7c2d12" font-family="Cairo" direction="rtl">الطور الانفصالي الثاني</text>
+            <ellipse cx="102" cy="74" rx="40" ry="26" fill="#ecfdf5" stroke="#2c261f" stroke-width="2"/>
+            <line x1="72" y1="74" x2="88" y2="74" stroke="#5c5245" stroke-width="1.2"/><line x1="116" y1="74" x2="132" y2="74" stroke="#5c5245" stroke-width="1.2"/>
+            <path d="M90,65 L84,74 L90,83" fill="none" stroke="#3b4d71" stroke-width="3.2" stroke-linecap="round"/>
+            <path d="M114,65 L120,74 L114,83" fill="none" stroke="#3b4d71" stroke-width="3.2" stroke-linecap="round"/>
+            <path d="M116,80 L114,83" stroke="#991b1b" stroke-width="3.2" stroke-linecap="round"/>
+            <ellipse cx="102" cy="136" rx="40" ry="26" fill="#fef2f2" stroke="#2c261f" stroke-width="2"/>
+            <line x1="72" y1="136" x2="88" y2="136" stroke="#5c5245" stroke-width="1.2"/><line x1="116" y1="136" x2="132" y2="136" stroke="#5c5245" stroke-width="1.2"/>
+            <path d="M90,127 L84,136 L90,145" fill="none" stroke="#991b1b" stroke-width="3.2" stroke-linecap="round"/>
+            <path d="M88,142 L90,145" stroke="#3b4d71" stroke-width="3.2" stroke-linecap="round"/>
+            <path d="M114,127 L120,136 L114,145" fill="none" stroke="#991b1b" stroke-width="3.2" stroke-linecap="round"/>
+            <text x="102" y="181" text-anchor="middle" font-size="9.5" font-weight="700" fill="currentColor">Sister chromatids separate</text>
+            <text x="102" y="196" text-anchor="middle" font-size="9.5" font-weight="600" fill="currentColor" font-family="Cairo" direction="rtl">انفصال الكروماتيدات الشقيقة</text>
+          </g>
+          <polygon points="695,150 705,150 705,144 715,153 705,162 705,156 695,156" fill="#7c2d12"/>
+
+          <g transform="translate(720, 52)">
+            <rect x="0" y="0" width="182" height="210" rx="4" fill="none" stroke="#a89c8a" stroke-width="1.5" stroke-dasharray="4,3"/>
+            <text x="91" y="18" text-anchor="middle" font-size="10.5" font-weight="800" fill="#7c2d12" font-family="Inter">4. TELOPHASE II</text>
+            <text x="91" y="33" text-anchor="middle" font-size="10" font-weight="700" fill="#7c2d12" font-family="Cairo" direction="rtl">النهائي الثاني (4 أمشاج)</text>
+            <circle cx="56" cy="74" r="24" fill="#dbeafe" stroke="#2c261f" stroke-width="2"/>
+            <line x1="56" y1="62" x2="56" y2="86" stroke="#3b4d71" stroke-width="3.6" stroke-linecap="round"/>
+            <circle cx="126" cy="74" r="24" fill="#e0e7ff" stroke="#2c261f" stroke-width="2"/>
+            <line x1="126" y1="62" x2="126" y2="79" stroke="#3b4d71" stroke-width="3.6" stroke-linecap="round"/>
+            <line x1="126" y1="79" x2="126" y2="86" stroke="#991b1b" stroke-width="3.6" stroke-linecap="round"/>
+            <circle cx="56" cy="136" r="24" fill="#fce7f3" stroke="#2c261f" stroke-width="2"/>
+            <line x1="56" y1="124" x2="56" y2="141" stroke="#991b1b" stroke-width="3.6" stroke-linecap="round"/>
+            <line x1="56" y1="141" x2="56" y2="148" stroke="#3b4d71" stroke-width="3.6" stroke-linecap="round"/>
+            <circle cx="126" cy="136" r="24" fill="#fee2e2" stroke="#2c261f" stroke-width="2"/>
+            <line x1="126" y1="124" x2="126" y2="148" stroke="#991b1b" stroke-width="3.6" stroke-linecap="round"/>
+            <text x="91" y="181" text-anchor="middle" font-size="9.5" font-weight="800" fill="#7c2d12">4 Unique Gametes (n)</text>
+            <text x="91" y="196" text-anchor="middle" font-size="9.5" font-weight="700" fill="#7c2d12" font-family="Cairo" direction="rtl">4 أمشاج أحادية مختلفة (n)</text>
+          </g>
+        </svg>`
+    };
+
+    // =========================================================================
+    // FULL CURRICULUM DATA (ALL 6 CHAPTERS, 2-COL GRIDS + DARK-HEADER TABLES)
+    // =========================================================================
+    const CHAPTERS = [
+      {
+        id: 'ch11',
+        number: '11',
+        titleEn: 'Urinary System',
+        titleAr: 'الجهاز البولي',
+        subtitleEn: 'Excretion, Nephron Anatomy, Urine Formation, Countercurrent, RAAS & Disorders',
+        subtitleAr: 'الإخراج وتشريح النفرون وتكوين البول وتنظيم الهرمونات والتوازن الحمضي والأمراض',
+        guideHtml: `
+          <div class="space-y-6">
+            ${sectionCard('1. Core Functions & Homeostasis', '1. الوظائف الأساسية والاستتباب الداخلي', `
+              <div class="grid sm:grid-cols-2 gap-4">
+                ${subCard(
+                  '<strong>Excretion of Metabolic Wastes:</strong> Eliminates nitrogenous wastes including <strong>urea</strong> (from amino acid deamination in the liver), <strong>creatinine</strong> (from skeletal muscle creatine phosphate), <strong>uric acid</strong> (from nucleic acid purine breakdown), and ammonium.',
+                  '<strong>إخراج الفضلات الأيضية:</strong> يتخلص من الفضلات النيتروجينية وتشمل اليوريا (من تكسير الأحماض الأمينية في الكبد)، الكرياتينين (من العضلات)، حمض اليوريك (من الأحماض النووية)، والأمونيوم.'
+                )}
+                ${subCard(
+                  '<strong>Water-Salt Balance &amp; Blood Pressure:</strong> Regulates blood volume, osmolarity, and arterial blood pressure by balancing <strong>Na+</strong>, <strong>K+</strong>, <strong>Cl-</strong>, and water reabsorption.',
+                  '<strong>توازن الماء والأملاح وضغط الدم:</strong> ينظم حجم الدم وأسموزيته وضغطه عبر التحكم بإعادة امتصاص الصوديوم والبوتاسيوم والكلور والماء.'
+                )}
+                ${subCard(
+                  '<strong>Acid-Base Balance:</strong> Maintains blood pH tightly at <strong>7.35–7.45 (~7.4)</strong> by excreting excess H+ ions and reabsorbing/regenerating bicarbonate (HCO3-). Normal urine pH averages ~6.0 (range 4.5–8.0).',
+                  '<strong>التوازن الحمضي القاعدي:</strong> يحافظ على أس الدم الهيدروجيني عند 7.35–7.45 (نحو 7.4) بطرح H+ وإعادة امتصاص البيكربونات HCO3-. متوسط أس البول نحو 6.0.'
+                )}
+                ${subCard(
+                  '<strong>Hormone Secretion &amp; Vitamin D:</strong> Releases <strong>renin</strong> (triggers RAAS to raise BP), <strong>erythropoietin (EPO)</strong> (stimulates red bone marrow RBC synthesis during hypoxia), and converts vitamin D into its active form (<strong>calcitriol</strong>) for intestinal Ca2+ absorption.',
+                  '<strong>إفراز الهرمونات وفيتامين D:</strong> يفرز الرينين (ينشط نظام RAAS لرفع الضغط)، الإريثروبويتين (يحفز تصنيع كريات الدم الحمراء)، وينشط فيتامين D لامتصاص الكالسيوم.'
+                )}
+              </div>
+            `)}
+
+            ${sectionCard('2. Complete Anatomy: Organs, Kidney Regions & Nephron Types', '2. التشريح الكامل: الأعضاء ومناطق الكلية وأنواع النفرونات',
+              tableBlock('Structure / التركيب', 'Detailed Anatomy & Function / التشريح والوظيفة', [
+                {
+                  termEn: 'Kidneys',
+                  termAr: 'الكليتان',
+                  descEn: 'Retroperitoneal, bean-shaped organs encased in a tough fibrous <strong>renal capsule</strong>. Right kidney sits slightly lower due to the liver. At the <strong>hilum</strong>, the renal artery enters while the renal vein and ureter exit.',
+                  descAr: 'أعضاء خلف الصفاق تشبه حبة الفاصولياء محاطة بمحفظة كلوية ليفية. الكلية اليمنى أخفض قليلاً بسبب الكبد. عند السرة الكلوية يدخل الشريان الكلوي ويخرج الوريد الكلوي والحالب.'
+                },
+                {
+                  termEn: '3 Macroscopic Regions',
+                  termAr: 'المناطق الثلاث للكلية',
+                  descEn: '<strong>Renal Cortex</strong> (outer granular zone containing renal corpuscles &amp; PCT/DCT), <strong>Renal Medulla</strong> (striped cone-shaped <em>renal pyramids</em> containing loops of Henle &amp; collecting ducts), <strong>Renal Pelvis</strong> (hollow funnel draining into the ureter).',
+                  descAr: 'القشرة الكلوية (خارجية)، النخاع الكلوي (الأهرامات الكلوية المحتوية على التواء هنلي)، وحوض الكلية (يجمع البول ويوجهه للحالب).'
+                },
+                {
+                  termEn: 'Ureters & Bladder',
+                  termAr: 'الحالبان والمثانة',
+                  descEn: 'Ureters have 3 layers (inner mucosa, smooth muscle for <strong>peristalsis</strong>, outer fibrous coat). The urinary bladder has 3 openings (2 ureters + 1 urethra), mucosal folds preventing backflow, and stretchy <strong>transitional epithelium</strong>.',
+                  descAr: 'يتكون الحالب من 3 طبقات (مخاطية، عضلات ملساء للحركة الدودية، وليفية خارجية). المثانة لها 3 فتحات وتبطنها ظهارة انتقالية قابلة للتمدد.'
+                },
+                {
+                  termEn: 'Urethra',
+                  termAr: 'الإحليل',
+                  descEn: 'Shorter in females (~4 cm, higher UTI risk) and separate from the reproductive tract. Longer in males (~20 cm) carrying both urine and semen. Controlled by internal (involuntary) &amp; external (voluntary) sphincters.',
+                  descAr: 'أقصر في الإناث ومنفصل عن الجهاز التناسلي؛ وأطول في الذكور وينقل البول والسائل المنوي. يتحكم به صمام داخلي لا إرادي وخارجي إرادي.'
+                },
+                {
+                  termEn: 'Cortical vs Juxtamedullary Nephrons',
+                  termAr: 'النفرونات القشرية مقابل المجاورة للنخاع',
+                  descEn: 'Over 1 million nephrons per kidney. <strong>Cortical nephrons</strong> (~85%) have short loops of Henle mostly in the cortex. <strong>Juxtamedullary nephrons</strong> (~15%) have long loops plunging deep into the medulla, essential for producing concentrated urine.',
+                  descAr: 'أكثر من مليون نفرون بكل كلية. القشرية (85%) التواؤها قصير، والمجاورة للنخاع (15%) التواؤها طويل وعميق في النخاع لتركيز البول.'
+                }
+              ])
+            )}
+
+            ${sectionCard('3. Urine Formation & Countercurrent Multiplier', '3. مراحل تكوين البول ومضاعف التيار المعاكس', `
+              <div class="grid sm:grid-cols-2 gap-4">
+                ${subCard(
+                  '<strong>1. Glomerular Filtration:</strong> Occurs at the renal corpuscle (glomerulus + Bowman\'s capsule). Wide <strong>afferent arteriole</strong> enters and narrow <strong>efferent arteriole</strong> exits, creating high hydrostatic pressure. Water, urea, glucose, amino acids, and salts pass into filtrate; RBCs, WBCs, platelets, and plasma proteins remain in blood.',
+                  '<strong>1. الترشيح الكبيبي:</strong> يحدث في الكبيبة ومحفظة بومان بفعل الضغط العالي الناتج عن دخول شريين وارد واسع وخروج صادر ضيق. يعبر الماء واليوريا والجلوكوز والأملاح وتُحتجز خلايا الدم والبروتينات.'
+                )}
+                ${subCard(
+                  '<strong>2. Tubular Reabsorption:</strong> <strong>PCT</strong> reabsorbs ~65% of Na+ &amp; water plus <strong>100% of glucose and amino acids</strong>. <strong>Descending Loop</strong> is permeable to water only. <strong>Ascending Loop</strong> is impermeable to water and actively pumps NaCl out into the medulla.',
+                  '<strong>2. إعادة الامتصاص النبيبي:</strong> الأنبوب القريب (PCT) يعيد امتصاص ~65% من الصوديوم والماء و100% من الجلوكوز والأحماض الأمينية. الطرف النازل منفذ للماء فقط والصاعد يضخ NaCl للخارج.'
+                )}
+                ${subCard(
+                  '<strong>3. Tubular Secretion:</strong> Active transport of excess wastes from peritubular capillaries into the renal tubule (especially PCT &amp; DCT): <strong>H+</strong>, <strong>K+</strong>, <strong>creatinine</strong>, ammonium, uric acid, and drugs such as <strong>penicillin</strong>.',
+                  '<strong>3. الإفراز النبيبي:</strong> نقل نشط للفضلات الزائدة من الشعيرات الدموية حول الأنابيب إلى السائل النبيبي، وتشمل: H+ وK+ والكرياتينين والأدوية مثل البنسلين.'
+                )}
+                ${subCard(
+                  '<strong>Countercurrent Multiplier:</strong> Opposite flow in the descending and ascending limbs of the Loop of Henle establishes a steep osmotic gradient in the renal medulla (300 mOsm to ~1,200 mOsm), enabling concentrated urine when ADH is present.',
+                  '<strong>مضاعف التيار المعاكس:</strong> التدفق المتعاكس في التواء هنلي ينشئ تدرجاً أسموزياً شديداً في النخاع الكلوي (300 إلى ~1200)، مما يسمح بتركيز البول عند وجود ADH.'
+                )}
+              </div>
+            `)}
+
+            ${sectionCard('4. Hormonal Regulation, Acid-Base Balance & Disorders', '4. التنظيم الهرموني والتوازن الحمضي والأمراض السريرية', `
+              <div class="grid sm:grid-cols-2 gap-4">
+                ${subCard(
+                  '<strong>ADH (Antidiuretic Hormone):</strong> Made by hypothalamus, released by posterior pituitary when blood osmolarity rises. Inserts <em>aquaporins</em> into collecting duct &amp; DCT to reabsorb water, yielding small volume of concentrated urine.',
+                  '<strong>ADH (المانع لإدرار البول):</strong> يصنعه تحت المهاد وتفرزه النخامية الخلفية عند ارتفاع أسموزية الدم، ليزيد إعادة امتصاص الماء في القناة الجامعة.'
+                )}
+                ${subCard(
+                  '<strong>RAAS (Renin-Angiotensin-Aldosterone):</strong> Low BP &rarr; kidneys release <strong>renin</strong> &rarr; angiotensin I &rarr; II (via ACE) &rarr; adrenal cortex releases <strong>aldosterone</strong> &rarr; Na+ reabsorbed (water follows), K+ excreted, BP rises.',
+                  '<strong>نظام RAAS:</strong> عند انخفاض الضغط تفرز الكلى الرينين لتحويل أنجيوتنسينوجين إلى أنجيوتنسين II الذي يحفز قشرة الكظر لإفراز الألدوستيرون، فيُمتص الصوديوم والماء ويرتفع الضغط.'
+                )}
+                ${subCard(
+                  '<strong>ANH / ANP (Atrial Natriuretic Hormone):</strong> Released by heart atria when BP/volume is high. Inhibits renin &amp; aldosterone so kidneys excrete more Na+ and water (natriuresis), lowering blood pressure.',
+                  '<strong>هرمون ANH/ANP:</strong> يفرزه أذين القلب عند ارتفاع الضغط والحجم، ويثبط الرينين والألدوستيرون لزيادة طرح الصوديوم والماء وخفض الضغط.'
+                )}
+                ${subCard(
+                  '<strong>Urinalysis &amp; Renal Failure:</strong> Abnormal findings: glucose (diabetes), RBCs (stones), WBCs/nitrites (<strong>UTI</strong>), protein (glomerular damage). Treated with <strong>hemodialysis</strong> (semipermeable membrane) or transplant (1-yr survival: 97% living relative, 90% nonrelative).',
+                  '<strong>تحليل البول والفشل الكلوي:</strong> الجلوكوز (سكري)، الدم (حصوات)، خلايا بيضاء ونتريت (عدوى UTI)، بروتين (تلف الكبيبة). يعالج بغسيل الكلى الدموي أو الزراعة (97% قريب حي، 90% غير قريب).'
+                )}
+              </div>
+            `)}
+          </div>
+        `,
+        storyTitleEn: 'ARC I: THE BLOOD PURIFICATION MISSION',
+        storyTitleAr: 'الفصل الأول: مهمة تنقية الدم',
+        storyPanels: [
+          { num: 'PANEL 01', speaker: 'CAPTAIN AFFERENT', quoteEn: 'Open wide! Blood rushing in at high pressure—Narrow Efferent holds the gate tight to raise pressure inside the Glomerulus!', quoteAr: 'افتح البوابة على اتساعها! الدم يندفع بضغط عالٍ والشريين الصادر الضيق يرفع الضغط داخل الكبيبة!', narrationEn: 'High hydrostatic pressure builds between the wide afferent arteriole and narrow efferent arteriole.', narrationAr: 'يتكون ضغط هيدروستاتيكي مرتفع بين الشريين الوارد الواسع والصادر الضيق.', svg: 'ch11_p1' },
+          { num: 'PANEL 02', speaker: 'OFFICER GLOMERULUS', quoteEn: 'Halt, RBCs and Plasma Proteins! You are too big to pass. Water, urea, glucose, and salts—enter the capsule!', quoteAr: 'توقفوا يا خلايا الدم الحمراء وبروتينات البلازما! حجمكم كبير جداً. الماء واليوريا والجلوكوز والأملاح اعبروا إلى المحفظة!', narrationEn: 'Glomerular filtration separates small filterable molecules from large nonfilterable blood components.', narrationAr: 'يفصل الترشيح الكبيبي الجزيئات الصغيرة القابلة للترشيح عن مكونات الدم الكبيرة.', svg: 'ch11_p2' },
+          { num: 'PANEL 03', speaker: 'NURSE PCT', quoteEn: 'Rescue team deployed! We must reclaim 100% of filtered glucose and amino acids back into the bloodstream!', quoteAr: 'فريق الإنقاذ جاهز! يجب إعادة امتصاص 100% من الجلوكوز والأحماض الأمينية إلى مجرى الدم!', narrationEn: 'Tubular reabsorption at the PCT saves vital nutrients and ~65% of sodium ions.', narrationAr: 'تستعيد عملية إعادة الامتصاص في الأنبوب القريب المغذيات الحيوية ونحو 65% من الصوديوم.', svg: 'ch11_p3' },
+          { num: 'PANEL 04', speaker: 'WARDEN SECRETION', quoteEn: 'Excess H+, creatinine, and penicillin—straight from the blood into the renal tubule for exit!', quoteAr: 'أيونات الهيدروجين الزائدة والكرياتينين والبنسلين—مباشرة من الدم إلى الأنابيب الكلوية للخروج!', narrationEn: 'Tubular secretion actively removes wastes and drugs from peritubular capillaries.', narrationAr: 'يطرد الإفراز النبيبي الفضلات والأدوية بشكل نشط من الشعيرات الدموية إلى البول.', svg: 'ch11_p4' },
+        ],
+        mcqs: [
+          { qEn: 'Which is the primary nitrogenous waste excreted by the human urinary system?', qAr: 'ما هي الفضلة النيتروجينية الرئيسية التي يخرجها الجهاز البولي؟', opts: [['Urea'],['Glucose'],['Hemoglobin'],['Insulin']], ans: 0, expEn: 'Urea is produced from amino acid breakdown and is the main nitrogenous waste in urine.', expAr: 'تنتج اليوريا من تكسير الأحماض الأمينية وهي الفضلة النيتروجينية الأساسية في البول.' },
+          { qEn: 'Which vitamin is activated by the kidneys for calcium homeostasis?', qAr: 'أي فيتامين تنشطه الكلى للحفاظ على توازن الكالسيوم؟', opts: [['Vitamin A'],['Vitamin C'],['Vitamin D'],['Vitamin K']], ans: 2, expEn: 'The kidneys convert vitamin D into its active form (calcitriol) to promote calcium absorption.', expAr: 'تحول الكلى فيتامين د إلى صورته النشطة للمساعدة في امتصاص الكالسيوم.' },
+          { qEn: 'Which hormone stimulates red blood cell production?', qAr: 'أي هرمون يحفز إنتاج كريات الدم الحمراء؟', opts: [['ADH'],['Erythropoietin (EPO)'],['Aldosterone'],['Renin']], ans: 1, expEn: 'EPO is secreted by the kidneys when blood oxygen levels drop.', expAr: 'تفرز الكلى الإريثروبويتين عند انخفاض مستويات الأكسجين في الدم.' },
+          { qEn: 'Normal blood pH is maintained around 7.4 primarily by excreting:', qAr: 'يتم الحفاظ على أس الدم الهيدروجيني عند 7.4 بشكل رئيسي بإخراج:', opts: [['Na+'],['K+'],['H+'],['Ca2+']], ans: 2, expEn: 'Excreting H+ and reabsorbing bicarbonate (HCO3-) keeps blood pH near 7.4.', expAr: 'إخراج أيونات الهيدروجين وإعادة امتصاص البيكربونات يحافظان على أس الدم الهيدروجيني.' },
+          { qEn: 'What are the three regions of the kidney from outermost to innermost?', qAr: 'ما هو ترتيب مناطق الكلية الثلاث من الخارج إلى الداخل؟', opts: [['Pelvis, medulla, cortex'],['Cortex, medulla, pelvis'],['Medulla, cortex, pelvis'],['Capsule, pelvis, cortex']], ans: 1, expEn: 'The cortex is outer, the medulla contains pyramids, and the pelvis collects urine.', expAr: 'القشرة هي الخارجية، النخاع يحتوي على الأهرامات، والحوض يجمع البول.' },
+          { qEn: 'How many tissue layers form the wall of each ureter?', qAr: 'كم عدد الطبقات النسيجية التي تكون جدار كل حالب؟', opts: [['1'],['2'],['3'],['4']], ans: 2, expEn: 'Ureters have mucosa, smooth muscle, and fibrous connective tissue layers.', expAr: 'يتكون الحالب من طبقة مخاطية، وعضلات ملساء، ونسيج ضام ليفي.' },
+          { qEn: 'What is the correct sequence of urine formation?', qAr: 'ما هو الترتيب الصحيح لمراحل تكوين البول؟', opts: [['Reabsorption, filtration, secretion'],['Secretion, filtration, reabsorption'],['Filtration, reabsorption, secretion'],['Filtration, secretion, reabsorption']], ans: 2, expEn: 'Blood is filtered first, nutrients are reabsorbed, and excess wastes are secreted.', expAr: 'يتم الترشيح أولاً، ثم إعادة الامتصاص، ثم الإفراز النبيبي.' },
+          { qEn: 'Which segment reabsorbs 100% of filtered glucose and amino acids?', qAr: 'أي جزء يعيد امتصاص 100% من الجلوكوز والأحماض الأمينية المرشحة؟', opts: [['Glomerulus'],['PCT (Proximal convoluted tubule)'],['Loop of Henle'],['Collecting duct']], ans: 1, expEn: 'The PCT reclaims all glucose and amino acids plus about 65% of Na+.', expAr: 'يستعيد الأنبوب الملتوي القريب كل الجلوكوز والأحماض الأمينية ونحو 65% من الصوديوم.' },
+          { qEn: 'Where is Antidiuretic Hormone (ADH) synthesized?', qAr: 'أين يتم تصنيع الهرمون المانع لإدرار البول (ADH)؟', opts: [['Renal cortex'],['Hypothalamus'],['Adrenal gland'],['Urinary bladder']], ans: 1, expEn: 'ADH is synthesized in the hypothalamus and released by the posterior pituitary.', expAr: 'يصنع ADH في تحت المهاد وتفرزه الغدة النخامية الخلفية.' },
+          { qEn: 'Hemodialysis cleans blood using a:', qAr: 'ينقي غسيل الكلى الدم باستخدام:', opts: [['Semipermeable membrane'],['Bone filter'],['Transitional epithelium'],['Muscle valve']], ans: 0, expEn: 'Wastes diffuse across a semipermeable membrane into dialysate fluid.', expAr: 'تنتشر الفضلات عبر غشاء شبه منفذ إلى محلول الديلزة.' },
+          { qEn: 'Why is the right kidney positioned slightly lower than the left kidney?', qAr: 'لماذا تقع الكلية اليمنى أخفض قليلاً من اليسرى؟', opts: [['Because of the heart'],['Because of the liver'],['Because of the stomach'],['Because of the spleen']], ans: 1, expEn: 'The large right lobe of the liver sits directly above the right kidney.', expAr: 'يقع الفص الأيمن الكبير من الكبد فوق الكلية اليمنى مباشرة.' },
+          { qEn: 'Which epithelial tissue lines the urinary bladder to allow stretching?', qAr: 'أي نسيج طلائي يبطن المثانة ليسمح بتمددها؟', opts: [['Squamous'],['Cuboidal'],['Transitional epithelium'],['Columnar']], ans: 2, expEn: 'Transitional epithelium stretches smoothly as the bladder fills with urine.', expAr: 'الظهارة الانتقالية تسمح للمثانة بالتمدد عند امتلائها بالبول.' },
+          { qEn: 'Why is pressure high inside the glomerulus?', qAr: 'لماذا يكون الضغط مرتفعاً داخل الكبيبة؟', opts: [['Wide afferent and narrow efferent arteriole'],['Narrow afferent and wide efferent'],['Thick ureter wall'],['Low blood volume']], ans: 0, expEn: 'The narrower efferent exit creates resistance that raises glomerular pressure.', expAr: 'ضيق الشريين الصادر يخلق مقاومة ترفع الضغط داخل الكبيبة.' },
+          { qEn: 'Which of these is normally NONFILTERABLE at the glomerulus?', qAr: 'أي مما يلي غير قابل للترشيح في الكبيبة؟', opts: [['Water'],['Urea'],['Plasma proteins'],['Sodium ions']], ans: 2, expEn: 'Large plasma proteins and blood cells remain inside the glomerular capillaries.', expAr: 'البروتينات الكبيرة وخلايا الدم تبقى داخل الشعيرات الدموية.' },
+          { qEn: 'What does renin secreted by the kidneys trigger?', qAr: 'ماذا يحفز إفراز الرينين من الكلى؟', opts: [['Insulin release'],['Aldosterone release'],['Thyroxine release'],['Melatonin release']], ans: 1, expEn: 'Renin activates RAAS leading to aldosterone secretion from the adrenal cortex.', expAr: 'ينشط الرينين نظام RAAS مما يؤدي لإفراز الألدوستيرون من قشرة الكظر.' },
+          { qEn: 'Which drug is famously cleared by tubular secretion?', qAr: 'أي دواء يُطرح بشكل معروف عبر الإفراز النبيبي؟', opts: [['Penicillin'],['Glucose'],['Albumin'],['Hemoglobin']], ans: 0, expEn: 'Penicillin is actively secreted from peritubular capillaries into the tubular fluid.', expAr: 'يُفرز البنسلين بنشاط من الشعيرات الدموية إلى السائل النبيبي.' },
+          { qEn: 'What is the approximate normal pH of human urine?', qAr: 'ما هو الأس الهيدروجيني الطبيعي التقريبي لبول الإنسان؟', opts: [['~2.0'],['~6.0 or lower'],['~8.5'],['~10.0']], ans: 1, expEn: 'Normal urine is slightly acidic, typically around pH 6 or lower.', expAr: 'البول الطبيعي حمضي قليلاً ويكون غالباً حول 6 أو أقل.' },
+          { qEn: 'Glucose detected in urine (glycosuria) is commonly associated with:', qAr: 'يرتبط وجود الجلوكوز في البول عادة بـ:', opts: [['Diabetes mellitus'],['High iron'],['Dehydration only'],['Low sodium']], ans: 0, expEn: 'High blood glucose exceeds the reabsorption threshold of the PCT.', expAr: 'ارتفاع سكر الدم يتجاوز قدرة الأنبوب القريب على إعادة الامتصاص.' },
+          { qEn: 'Which structure carries both urine and sperm in males?', qAr: 'أي تركيب ينقل البول والحيوانات المنوية معاً في الذكور؟', opts: [['Ureter'],['Urethra'],['Renal pelvis'],['Loop of Henle']], ans: 1, expEn: 'In males, the urethra serves both the urinary and reproductive systems.', expAr: 'في الذكور يخدم الإحليل الجهازين البولي والتناسلي معاً.' },
+          { qEn: 'What is the 1-year survival rate for a kidney transplant from a living relative?', qAr: 'ما هي نسبة البقاء لمدة عام بعد زراعة كلية من قريب حي؟', opts: [['50%'],['75%'],['90%'],['97%']], ans: 3, expEn: 'Living-relative kidney transplants have about a 97% 1-year survival rate.', expAr: 'تصل نسبة النجاح بعد عام واحد إلى 97% عند التبرع من قريب حي.' }
+        ]
+      },
+      {
+        id: 'ch14',
+        number: '14',
+        titleEn: 'Nervous System',
+        titleAr: 'الجهاز العصبي',
+        subtitleEn: 'CNS/PNS, Glia, Action Potential, Synapse, Brain Regions & Disorders',
+        subtitleAr: 'التقسيم والخلايا الدبقية وجهد الفعل والتشابك العصبي ومناطق الدماغ والأمراض',
+        guideHtml: `
+          <div class="space-y-6">
+            ${sectionCard('1. Divisions of the Nervous System (CNS vs PNS)', '1. أقسام الجهاز العصبي (المركزي والطرفي)', `
+              <div class="grid sm:grid-cols-2 gap-4">
+                ${subCard(
+                  '<strong>Three Core Functions:</strong> (1) <em>Sensory input</em> (receptors &rarr; CNS), (2) <em>Integration</em> (processing in brain/spinal cord), (3) <em>Motor output</em> (CNS &rarr; muscles/glands).',
+                  '<strong>الوظائف الثلاث الأساسية:</strong> (1) إدخال حسي، (2) تكامل ومعالجة في المركزي، (3) إخراج حركي للعضلات والغدد.'
+                )}
+                ${subCard(
+                  '<strong>CNS vs PNS:</strong> <strong>CNS</strong> = Brain + spinal cord. <strong>PNS</strong> = 12 pairs cranial nerves + 31 pairs spinal nerves + ganglia. Divides into <strong>Somatic</strong> (voluntary) &amp; <strong>Autonomic</strong> (involuntary).',
+                  '<strong>المركزي والطرفي:</strong> المركزي يشمل الدماغ والحبل الشوكي، والطرفي 12 زوجاً قحفياً و31 شوكياً، وينقسم إلى جسمي (إرادي) وذاتي (لا إرادي).'
+                )}
+              </div>
+              ${tableBlock('Division / القسم', 'Mode & Physiological Effects / الحالة والتأثيرات الفسيولوجية', [
+                { termEn: 'Sympathetic', termAr: 'الجهاز الودي', descEn: '<strong>Fight or flight.</strong> Increases heart rate, dilates bronchi &amp; pupils, inhibits digestion.', descAr: 'الكر والفر: يزيد ضربات القلب ويوسع الشعب والحدقة ويثبط الهضم.' },
+                { termEn: 'Parasympathetic', termAr: 'الجهاز نظير الودي', descEn: '<strong>Rest and digest.</strong> Slows heart rate, constricts bronchi &amp; pupils, stimulates digestion.', descAr: 'الراحة والهضم: يبطئ القلب ويضيق الشعب والحدقة وينشط الهضم.' }
+              ])}
+            `)}
+
+            ${sectionCard('2. Neurons & Neuroglial Cells', '2. الخلايا العصبية والخلايا الدبقية', `
+              <div class="grid sm:grid-cols-2 gap-4">
+                ${subCard(
+                  '<strong>Neuron Anatomy:</strong> <em>Dendrites</em> receive signals; <em>Cell body (soma)</em> houses nucleus; <em>Axon</em> conducts impulses away to terminals. Types: Sensory (afferent), Interneurons (CNS), Motor (efferent).',
+                  '<strong>تركيب العصبون:</strong> الزوائد الشجيرية تستقبل، جسم الخلية يضم النواة، والمحور ينقل السيال بعيداً. الأنواع: حسية، بينية، وحركية.'
+                )}
+                ${subCard(
+                  '<strong>Astrocytes &amp; Microglia (CNS):</strong> Astrocytes maintain the <strong>blood-brain barrier</strong> and supply nutrients. Microglia are phagocytic immune defenders clearing debris.',
+                  '<strong>النجمية والدبقية الصغيرة:</strong> النجمية تدعم الحاجز الدموي الدماغي والتغذية، والدبقية الصغيرة خلايا مناعية بلعمية.'
+                )}
+                ${subCard(
+                  '<strong>Oligodendrocytes (CNS) &amp; Schwann Cells (PNS):</strong> Both produce insulating <strong>myelin sheaths</strong>. Schwann cells also guide PNS axon regeneration.',
+                  '<strong>قليلة التغصن وخلايا شوان:</strong> تكوّن غمد الميالين العازل، وتساعد خلايا شوان في تجدد المحاور الطرفية.'
+                )}
+                ${subCard(
+                  '<strong>Ependymal Cells (CNS):</strong> Line brain ventricles and central canal of the spinal cord; produce and circulate <strong>cerebrospinal fluid (CSF)</strong>.',
+                  '<strong>البطانية العصبية:</strong> تبطن البطينات وتنتج وتحرك السائل الدماغي الشوكي (CSF).'
+                )}
+              </div>
+            `)}
+
+            ${sectionCard('3. Action Potential & Synaptic Transmission', '3. جهد الفعل والنقل عبر التشابك العصبي', `
+              <div class="grid sm:grid-cols-2 gap-4">
+                ${subCard(
+                  '<strong>Resting Potential (-70 mV):</strong> Maintained by the <strong>Na+/K+ pump</strong> (actively pumps <strong>3 Na+ out</strong> and <strong>2 K+ in</strong> per ATP). Inside is negative relative to outside.',
+                  '<strong>جهد الراحة (-70 ملي فولت):</strong> تحافظ عليه مضخة الصوديوم/البوتاسيوم بضخ 3 Na+ للخارج و2 K+ للداخل لكل ATP.'
+                )}
+                ${subCard(
+                  '<strong>Action Potential &amp; Saltatory Conduction:</strong> Threshold (~-55 mV) &rarr; <strong>Depolarization</strong> (Na+ IN, +35 mV) &rarr; <strong>Repolarization</strong> (K+ OUT) &rarr; <strong>Hyperpolarization</strong>. Jumps across <strong>Nodes of Ranvier</strong>.',
+                  '<strong>جهد الفعل والنقل القافز:</strong> العتبة (-55 mV) &larr; زوال الاستقطاب (دخول Na+) &larr; إعادة الاستقطاب (خروج K+) &larr; فرط الاستقطاب. يقفز عبر عقد رانفييه.'
+                )}
+                ${subCard(
+                  '<strong>Synapse (EPSP vs IPSP):</strong> <strong>Ca2+</strong> triggers vesicle exocytosis across cleft. <strong>Excitation (EPSP)</strong> opens Na+ influx; <strong>Inhibition (IPSP)</strong> opens K+ efflux or Cl- influx.',
+                  '<strong>التشابك العصبي:</strong> الكالسيوم يطلق الحويصلات. الاستثارة (EPSP) تدخل Na+ والتثبيط (IPSP) يخرج K+ أو يدخل Cl-.'
+                )}
+                ${subCard(
+                  '<strong>Key Neurotransmitters:</strong> <strong>ACh</strong> (cleared by <em>AChE</em>), <strong>dopamine</strong>, <strong>serotonin</strong>, <strong>norepinephrine</strong>, <strong>glutamate</strong> (main excitatory), <strong>GABA</strong> (main inhibitory).',
+                  '<strong>أهم النواقل:</strong> الأسيتيل كولين (يكسره AChE)، الدوبامين، السيروتونين، النورإبينفرين، الجلوتامات (مثير)، وGABA (مثبط).'
+                )}
+              </div>
+            `)}
+
+            ${sectionCard('4. Brain Anatomy & Clinical Disorders', '4. تشريح الدماغ والأمراض العصبية',
+              tableBlock('Region / المنطقة', 'Functions & Clinical Correlations / الوظائف والأمراض', [
+                { termEn: 'Cerebrum', termAr: 'المخ', descEn: '<em>Frontal</em> (motor, reasoning), <em>Parietal</em> (touch), <em>Occipital</em> (vision), <em>Temporal</em> (hearing, smell). Basal nuclei integrate motor commands.', descAr: 'الجبهي (الحركة والتفكير)، الجداري (اللمس)، القذالي (الإبصار)، الصدغي (السمع والشم).' },
+                { termEn: 'Diencephalon & Limbic', termAr: 'الدماغ البيني والحوفي', descEn: '<em>Thalamus</em> (sensory relay gatekeeper), <em>Hypothalamus</em> (homeostasis, pituitary control). <em>Limbic system</em> (emotion &amp; memory).', descAr: 'المهاد (بوابة الإشارات الحسية)، تحت المهاد (الاستتباب والتحكم بالنخامية)، والحوفي (العاطفة والذاكرة).' },
+                { termEn: 'Cerebellum & Brainstem', termAr: 'المخيخ وجذع الدماغ', descEn: '<em>Cerebellum</em> (balance, coordination). <em>Medulla oblongata</em> (heartbeat, breathing, swallowing).', descAr: 'المخيخ (التوازن والتنسيق)، والنخاع المستطيل (ضربات القلب والتنفس).' },
+                { termEn: 'Major Disorders', termAr: 'الأمراض الرئيسية', descEn: '<strong>Alzheimer\'s</strong> (memory/plaques), <strong>Parkinson\'s</strong> (dopamine loss), <strong>MS</strong> (myelin breakdown), <strong>Meningitis</strong> (meninges infection), <strong>Epilepsy</strong>, <strong>Stroke</strong>.', descAr: 'ألزهايمر، باركنسون (نقص الدوبامين)، التصلب المتعدد (تحطم الميالين)، التهاب السحايا، الصرع، والسكتة الدماغية.' }
+              ])
+            )}
+          </div>
+        `,
+        storyTitleEn: 'ARC II: RELAY ACROSS THE SYNAPSE',
+        storyTitleAr: 'الفصل الثاني: نقل الإشارة عبر التشابك العصبي',
+        storyPanels: [
+          { num: 'PANEL 01', speaker: 'ACTION POTENTIAL', quoteEn: 'No time to walk—I am leaping across the Nodes of Ranvier along the myelinated axon!', quoteAr: 'لا وقت للمشي—سأقفز عبر عقد رانفييه على طول المحور المغلف بالميالين!', narrationEn: 'Saltatory conduction dramatically accelerates nerve impulse transmission.', narrationAr: 'يسرّع النقل القافز انتقال السيال العصبي بشكل كبير.', svg: 'ch14_p1' },
+          { num: 'PANEL 02', speaker: 'CALCIUM (Ca2+)', quoteEn: 'Gates breached! Release the vesicles across the cleft—Na+ IN for Excitation, K+ OUT for Inhibition!', quoteAr: 'فتحت البوابات! أطلقوا الحويصلات عبر الشق—الصوديوم للداخل للاستثارة أو البوتاسيوم للخارج للتثبيط!', narrationEn: 'Enzymes such as AChE clear acetylcholine after signaling to prevent continuous firing.', narrationAr: 'تفكك إنزيمات مثل AChE الأسيتيل كولين لمنع الاستثارة المستمرة.', svg: 'ch14_p2' }
+        ],
+        mcqs: [
+          { qEn: 'Which cells form the myelin sheath in the PNS?', qAr: 'أي خلايا تكون غمد الميالين في الجهاز العصبي الطرفي؟', opts: [['Astrocytes'],['Oligodendrocytes'],['Schwann cells'],['Microglia']], ans: 2, expEn: 'Schwann cells wrap around axons in the PNS to form myelin.', expAr: 'تلتف خلايا شوان حول محاور الأعصاب الطرفية لتكوين الميالين.' },
+          { qEn: 'Which cells form the myelin sheath in the CNS?', qAr: 'أي خلايا تكون غمد الميالين في الجهاز العصبي المركزي؟', opts: [['Schwann cells'],['Oligodendrocytes'],['Astrocytes'],['Neurons']], ans: 1, expEn: 'Oligodendrocytes myelinate axons inside the brain and spinal cord.', expAr: 'تقوم الخلايا قليلة التغصن بتغليف المحاور داخل الدماغ والحبل الشوكي.' },
+          { qEn: 'Which neuron part primarily receives incoming signals?', qAr: 'أي جزء من الخلية العصبية يستقبل الإشارات القادمة؟', opts: [['Axon terminal'],['Dendrites'],['Myelin sheath'],['Node of Ranvier']], ans: 1, expEn: 'Dendrites act as receivers carrying signals toward the cell body.', expAr: 'تعمل الزوائد الشجيرية كمستقبلات تنقل الإشارات نحو جسم الخلية.' },
+          { qEn: 'White matter in the CNS appears white due to:', qAr: 'تبدو المادة البيضاء بيضاء في الجهاز المركزي بسبب وجود:', opts: [['Cell bodies'],['Myelinated axons'],['CSF'],['Capillaries']], ans: 1, expEn: 'Myelin lipids give myelinated axon tracts their pale appearance.', expAr: 'تعطي دهون الميالين اللون الفاتح للألياف العصبية المغلفة.' },
+          { qEn: 'Multiple sclerosis (MS) results from breakdown of:', qAr: 'ينتج التصلب المتعدد (MS) عن تحطم:', opts: [['Dendrites'],['Myelin sheath'],['Skull bone'],['Muscle fibers']], ans: 1, expEn: 'MS is an autoimmune attack against CNS myelin.', expAr: 'التصلب المتعدد مرض مناعي يهاجم غمد الميالين في الجهاز المركزي.' },
+          { qEn: 'Which ion enters the axon terminal to trigger vesicle fusion?', qAr: 'أي أيون يدخل نهاية المحور لتحفيز اندماج الحويصلات التشابكية؟', opts: [['Na+'],['K+'],['Ca2+'],['Cl-']], ans: 2, expEn: 'Calcium influx causes synaptic vesicles to release neurotransmitters by exocytosis.', expAr: 'دخول الكالسيوم يحفز الحويصلات على إطلاق النواقل العصبية.' },
+          { qEn: 'Which ion rushes into the receiving neuron during excitation?', qAr: 'أي أيون يندفع إلى داخل الخلية المستقبلة أثناء الاستثارة؟', opts: [['Na+'],['Ca2+'],['Cl-'],['HCO3-']], ans: 0, expEn: 'Na+ influx depolarizes the postsynaptic membrane.', expAr: 'دخول الصوديوم يسبب زوال الاستقطاب والاستثارة.' },
+          { qEn: 'Which enzyme breaks down acetylcholine (ACh) in the cleft?', qAr: 'أي إنزيم يكسر الأسيتيل كولين في الشق التشابكي؟', opts: [['AChE'],['Renin'],['Ligase'],['Pepsin']], ans: 0, expEn: 'Acetylcholinesterase (AChE) rapidly terminates ACh signaling.', expAr: 'يفكك إنزيم AChE الأسيتيل كولين لإنهاء الإشارة العصبية.' },
+          { qEn: 'Which brain region controls balance and posture?', qAr: 'أي منطقة في الدماغ تتحكم في التوازن ووضعية الجسم؟', opts: [['Cerebellum'],['Occipital lobe'],['Thalamus'],['Pons']], ans: 0, expEn: 'The cerebellum coordinates voluntary movement, balance, and posture.', expAr: 'ينسق المخيخ الحركات الإرادية والتوازن ووضعية الجسم.' },
+          { qEn: 'Which autonomic division controls "fight or flight"?', qAr: 'أي قسم من الجهاز الذاتي يتحكم في استجابة الكر والفر؟', opts: [['Sympathetic'],['Parasympathetic'],['Somatic'],['Sensory']], ans: 0, expEn: 'Sympathetic neurons prepare the body for emergencies.', expAr: 'يهيئ الجهاز الودي الجسم لحالات الطوارئ والجهد.' },
+          { qEn: 'Which autonomic division controls "rest and digest"?', qAr: 'أي قسم يتحكم في استجابة الراحة والهضم؟', opts: [['Sympathetic'],['Parasympathetic'],['Motor'],['Central']], ans: 1, expEn: 'Parasympathetic activity promotes digestion and energy conservation.', expAr: 'يعزز نظير الودي الهضم وتوفير الطاقة.' },
+          { qEn: 'The gaps between myelin sheath segments are called:', qAr: 'تسمى الفجوات بين قطع غمد الميالين:', opts: [['Synaptic clefts'],['Nodes of Ranvier'],['Ventricles'],['Ganglia']], ans: 1, expEn: 'Action potentials jump between Nodes of Ranvier.', expAr: 'تقفز السيالات العصبية بين عقد رانفييه.' },
+          { qEn: 'Infection of the protective membranes around the CNS is called:', qAr: 'يسمى التهاب الأغشية المحيطة بالجهاز المركزي:', opts: [['Meningitis'],['Anemia'],['Dialysis'],['Apoptosis']], ans: 0, expEn: 'Meningitis affects the meninges covering brain and spinal cord.', expAr: 'يصيب التهاب السحايا الأغشية السحائية للدماغ والحبل الشوكي.' },
+          { qEn: 'Which lobe of the cerebrum is primarily responsible for vision?', qAr: 'أي فص من المخ مسؤول بشكل رئيسي عن الإبصار؟', opts: [['Frontal'],['Parietal'],['Occipital'],['Temporal']], ans: 2, expEn: 'The occipital lobe processes visual information.', expAr: 'يعالج الفص القذالي المعلومات البصرية.' },
+          { qEn: 'Which structure cushions the brain and spinal cord?', qAr: 'أي سائل يحمي ويمتص الصدمات حول الدماغ والحبل الشوكي؟', opts: [['CSF'],['Bile'],['Plasma'],['Lymph']], ans: 0, expEn: 'Cerebrospinal fluid (CSF) circulates in ventricles and around the CNS.', expAr: 'يدور السائل الدماغي الشوكي داخل البطينات وحول الجهاز المركزي.' },
+          { qEn: 'A rapid, automatic response mediated by the spinal cord is a:', qAr: 'الاستجابة السريعة التلقائية عبر الحبل الشوكي تسمى:', opts: [['Reflex arc'],['Hormone'],['Synapse'],['Action potential']], ans: 0, expEn: 'Reflex arcs allow immediate protection without waiting for brain processing.', expAr: 'تتيح الأقواس الانعكاسية حماية فورية سريعة.' },
+          { qEn: 'Which neuron carries signals from sensory receptors to the CNS?', qAr: 'أي خلية عصبية تنقل الإشارات من المستقبلات إلى الجهاز المركزي؟', opts: [['Sensory (afferent)'],['Motor (efferent)'],['Interneuron'],['Glial cell']], ans: 0, expEn: 'Sensory neurons bring input into the brain and spinal cord.', expAr: 'تنقل الخلايا الحسية المعلومات نحو الدماغ والحبل الشوكي.' },
+          { qEn: 'Which ion exits the postsynaptic neuron during inhibition?', qAr: 'أي أيون يخرج من الخلية المستقبلة أثناء التثبيط؟', opts: [['K+'],['Na+'],['Ca2+'],['Fe2+']], ans: 0, expEn: 'K+ efflux hyperpolarizes the neuron, making firing less likely.', expAr: 'خروج البوتاسيوم يزيد الاستقطاب ويقلل احتمال إثارة العصبون.' },
+          { qEn: 'Which part of the brain stem regulates heartbeat and breathing?', qAr: 'أي جزء من جذع الدماغ ينظم ضربات القلب والتنفس؟', opts: [['Medulla oblongata'],['Cerebrum'],['Pineal gland'],['Thalamus']], ans: 0, expEn: 'The medulla oblongata contains vital autonomic reflex centers.', expAr: 'يحتوي النخاع المستطيل على مراكز حيوية للقلب والتنفس.' },
+          { qEn: 'Which neuroglia guide axon regeneration in the PNS?', qAr: 'أي خلايا دبقية توجه تجدد المحاور في الجهاز الطرفي؟', opts: [['Schwann cells'],['Astrocytes'],['Microglia'],['Osteocytes']], ans: 0, expEn: 'Schwann cells form regeneration tubes that guide regrowing PNS axons.', expAr: 'تكون خلايا شوان أنابيب تساعد في تجدد المحاور الطرفية.' }
+        ]
+      },
+      {
+        id: 'ch16',
+        number: '16',
+        titleEn: 'Endocrine System',
+        titleAr: 'جهاز الغدد الصماء',
+        subtitleEn: 'Hormones, Mechanisms, Hypothalamus-Pituitary Axis, Diabetes & Disorders',
+        subtitleAr: 'الهرمونات والآليات ومحور النخامية والسكري والأمراض الصماوية',
+        guideHtml: `
+          <div class="space-y-6">
+            ${sectionCard('1. Endocrine vs Nervous & Hormone Mechanisms', '1. الغدد الصماء مقابل العصبي وآليات الهرمونات', `
+              <div class="grid sm:grid-cols-2 gap-4">
+                ${subCard(
+                  '<strong>Peptide Hormones (Water-Soluble):</strong> Cannot cross lipid membrane. Bind surface receptor &rarr; activate enzyme converting ATP into <strong>cAMP (second messenger)</strong> &rarr; rapid cytoplasmic enzyme cascade.',
+                  '<strong>الهرمونات الببتيدية:</strong> تذوب في الماء ولا تعبر الغشاء؛ ترتبط بمستقبل سطحي لتفعيل cAMP كرسول ثانٍ وإطلاق استجابة إنزيمية سريعة.'
+                )}
+                ${subCard(
+                  '<strong>Steroid Hormones (Lipid-Soluble):</strong> Derived from cholesterol. Diffuse straight through membrane &rarr; bind intracellular receptor &rarr; enter nucleus &rarr; DNA &rarr; mRNA &rarr; protein (slower, longer-lasting).',
+                  '<strong>الهرمونات الستيرويدية:</strong> مشتقة من الكوليسترول وتعبر الغشاء مباشرة للارتباط بمستقبل داخلي وتنشيط نسخ DNA وبناء بروتينات جديدة (أبطأ وأطول أمداً).'
+                )}
+              </div>
+            `)}
+
+            ${sectionCard('2. Major Endocrine Glands & Hormones', '2. أهم الغدد الصماء وهرموناتها',
+              tableBlock('Gland / الغدة', 'Hormones & Actions / الهرمونات والوظائف', [
+                { termEn: 'Hypothalamus', termAr: 'تحت المهاد', descEn: 'Produces releasing/inhibiting hormones regulating anterior pituitary; <strong>synthesizes ADH and oxytocin</strong>.', descAr: 'ينتج هرمونات الإطلاق والتثبيط ويصنّع ADH والأوكسيتوسين.' },
+                { termEn: 'Posterior Pituitary', termAr: 'النخامية الخلفية', descEn: 'Stores &amp; releases <strong>ADH</strong> (water retention) and <strong>oxytocin</strong> (uterine contractions &amp; milk letdown).', descAr: 'تخزن وتفرز ADH (الماء) والأوكسيتوسين (انقباض الرحم وإدرار الحليب).' },
+                { termEn: 'Anterior Pituitary', termAr: 'النخامية الأمامية', descEn: '<strong>GH</strong> (growth), <strong>TSH</strong> (thyroid), <strong>ACTH</strong> (adrenal cortex), <strong>FSH/LH</strong> (gonads), <strong>PRL</strong> (milk production).', descAr: 'هرمون النمو GH وTSH وACTH وFSH/LH والبرولاكتين PRL.' },
+                { termEn: 'Thyroid & Parathyroid', termAr: 'الدرقية والجار درقية', descEn: 'Thyroid: <strong>T3/T4</strong> (metabolic rate, require iodine) &amp; <strong>calcitonin</strong> (lowers blood Ca2+). Parathyroid: <strong>PTH</strong> (raises blood Ca2+).', descAr: 'الدرقية: T3/T4 للأيض والكالسيتونين لخفض كالسيوم الدم. الجار درقية: PTH لرفع كالسيوم الدم.' },
+                { termEn: 'Adrenal Cortex & Medulla', termAr: 'قشرة ولب الكظر', descEn: 'Cortex: <strong>cortisol</strong> (long-term stress), <strong>aldosterone</strong> (Na+/K+). Medulla: <strong>epinephrine/norepinephrine</strong> (short-term fight-or-flight).', descAr: 'القشرة: الكورتيزول والألدوستيرون. اللب: الإبينفرين والنورإبينفرين.' },
+                { termEn: 'Pancreas (Islets)', termAr: 'البنكرياس', descEn: 'Beta cells: <strong>insulin</strong> (lowers blood glucose). Alpha cells: <strong>glucagon</strong> (raises blood glucose via glycogenolysis).', descAr: 'خلايا بيتا: الأنسولين يخفض سكر الدم. خلايا ألفا: الجلوكاجون يرفع سكر الدم.' },
+                { termEn: 'Pineal & Thymus', termAr: 'الصنوبرية والزعترية', descEn: 'Pineal: <strong>melatonin</strong> (circadian rhythm). Thymus: <strong>thymosins</strong> (T-cell maturation).', descAr: 'الصنوبرية: الميلاتونين. الزعترية: الثيموسين.' }
+              ])
+            )}
+
+            ${sectionCard('3. Diabetes Comparison & Endocrine Disorders', '3. مقارنة السكري وأمراض الغدد الصماء', `
+              ${tableBlock('Type / النوع', 'Cause, Insulin Level & Management / السبب والعلاج', [
+                { termEn: 'Type 1 Diabetes', termAr: 'السكري النوع الأول', descEn: 'Autoimmune destruction of pancreatic beta cells. Little/no insulin. Managed with insulin injections.', descAr: 'تدمير مناعي لخلايا بيتا؛ لا يوجد أنسولين تقريباً ويعالج بالحقن.' },
+                { termEn: 'Type 2 Diabetes', termAr: 'السكري النوع الثاني', descEn: 'Insulin resistance in target cells. Normal/high insulin initially. Managed with diet, exercise, oral medications.', descAr: 'مقاومة الأنسولين في الخلايا الهدف؛ يعالج بالحمية والرياضة والأدوية الفموية.' }
+              ])}
+              <div class="grid sm:grid-cols-2 gap-4">
+                ${subCard('<strong>GH Disorders:</strong> Too little in childhood &rarr; <em>pituitary dwarfism</em>; too much in childhood &rarr; <em>gigantism</em>; too much in adults &rarr; <em>acromegaly</em>.', '<strong>اضطرابات GH:</strong> نقصه في الطفولة (قزامة)، زيادته (عملقة)، زيادته عند البالغين (تضخم الأطراف).')}
+                ${subCard('<strong>Thyroid &amp; Adrenal Disorders:</strong> <em>Hypothyroidism</em> vs <em>Graves\' disease</em>; <em>Cushing\'s syndrome</em> (excess cortisol) vs <em>Addison\'s disease</em> (low cortisol/aldosterone).', '<strong>اضطرابات الدرقية والكظر:</strong> قصور الدرقية وداء جريفز؛ متلازمة كوشينغ ومرض أديسون.')}
+              </div>
+            `)}
+          </div>
+        `,
+        storyTitleEn: 'ARC III: TWO AGENTS OF THE CELL',
+        storyTitleAr: 'الفصل الثالث: عميلان داخل الخلية',
+        storyPanels: [
+          { num: 'PANEL 01', speaker: 'AGENT PEPTIDE', quoteEn: 'The lipid membrane is locked! Activate the surface receptor so cAMP triggers the enzyme cascade!', quoteAr: 'الغشاء الدهني مغلق! فعّلوا المستقبل السطحي ليشغل cAMP سلسلة الإنزيمات!', narrationEn: 'Peptide hormones act via second messengers like cAMP for rapid responses.', narrationAr: 'تعمل الهرمونات الببتيدية عبر رسل ثانوية مثل cAMP لاستجابة سريعة.', svg: 'ch16_p1' },
+          { num: 'PANEL 02', speaker: 'AGENT STEROID', quoteEn: 'Forged from cholesterol, I slip straight through the bilayer and unlock the DNA vault!', quoteAr: 'بما أنني مشتق من الكوليسترول، أعبر الغشاء مباشرة وأفتح خزنة DNA!', narrationEn: 'Steroid hormones are slower-acting than peptides but produce longer-lasting effects.', narrationAr: 'الهرمونات الستيرويدية أبطأ تأثيراً لكن مفعولها يدوم أطول.', svg: 'ch16_p2' }
+        ],
+        mcqs: [
+          { qEn: 'Endocrine glands secrete hormones directly into:', qAr: 'تفرز الغدد الصماء الهرمونات مباشرة في:', opts: [['Ducts'],['The bloodstream'],['The skin'],['The stomach']], ans: 1, expEn: 'Endocrine glands are ductless and release hormones into blood.', expAr: 'الغدد الصماء لا قنوية وتفرز هرموناتها في الدم.' },
+          { qEn: 'Which anterior pituitary hormone stimulates milk production?', qAr: 'أي هرمون من النخامية الأمامية يحفز إنتاج الحليب؟', opts: [['Oxytocin'],['Prolactin (PRL)'],['ADH'],['TSH']], ans: 1, expEn: 'Prolactin stimulates milk synthesis; oxytocin causes milk letdown.', expAr: 'البرولاكتين يصنع الحليب بينما الأوكسيتوسين يفرزه.' },
+          { qEn: 'Which hormone lowers blood calcium levels?', qAr: 'أي هرمون يخفض مستويات الكالسيوم في الدم؟', opts: [['PTH'],['Calcitonin'],['Cortisol'],['Glucagon']], ans: 1, expEn: 'Calcitonin from the thyroid lowers blood Ca2+.', expAr: 'الكالسيتونين من الغدة الدرقية يخفض كالسيوم الدم.' },
+          { qEn: 'Which hormone raises blood calcium levels?', qAr: 'أي هرمون يرفع مستويات الكالسيوم في الدم؟', opts: [['PTH'],['Calcitonin'],['Insulin'],['ADH']], ans: 0, expEn: 'Parathyroid hormone (PTH) increases blood Ca2+.', expAr: 'يرفع هرمون الجار درقية (PTH) كالسيوم الدم.' },
+          { qEn: 'Aldosterone from the adrenal cortex causes kidneys to:', qAr: 'يجعل الألدوستيرون الكلى تقوم بـ:', opts: [['Reabsorb Na+ and excrete K+'],['Excrete Na+ and retain K+'],['Lower glucose'],['Release EPO']], ans: 0, expEn: 'Aldosterone helps regulate salt-water balance and blood pressure.', expAr: 'ينظم الألدوستيرون توازن الماء والأملاح وضغط الدم.' },
+          { qEn: 'Which hormone lowers blood glucose levels?', qAr: 'أي هرمون يخفض سكر الدم؟', opts: [['Insulin'],['Glucagon'],['Cortisol'],['Epinephrine']], ans: 0, expEn: 'Insulin promotes glucose uptake and glycogen storage.', expAr: 'يعزز الأنسولين دخول الجلوكوز للخلايا وتخزينه كجليكوجين.' },
+          { qEn: 'Which hormone raises blood glucose levels by breaking down glycogen?', qAr: 'أي هرمون يرفع سكر الدم بتكسير الجليكوجين؟', opts: [['Glucagon'],['Insulin'],['Melatonin'],['Calcitonin']], ans: 0, expEn: 'Glucagon from pancreatic alpha cells raises blood glucose.', expAr: 'يرفع الجلوكاجون سكر الدم عند الصيام أو انخفاضه.' },
+          { qEn: 'Which second messenger is activated by peptide hormones?', qAr: 'أي رسول ثانٍ ينشطه كثير من الهرمونات الببتيدية؟', opts: [['cAMP'],['Cholesterol'],['DNA'],['mRNA']], ans: 0, expEn: 'ATP is converted to cyclic AMP (cAMP) inside the target cell.', expAr: 'يتحول ATP إلى cAMP داخل الخلية الهدف.' },
+          { qEn: 'Steroid hormones are chemically derived from:', qAr: 'تُشتق الهرمونات الستيرويدية كيميائياً من:', opts: [['Cholesterol'],['Glucose'],['Amino acids'],['RNA']], ans: 0, expEn: 'Steroids are lipid-soluble molecules derived from cholesterol.', expAr: 'الستيرويدات دهنية وتُشتق من الكوليسترول.' },
+          { qEn: 'Melatonin from the pineal gland regulates:', qAr: 'ينظم الميلاتونين من الغدة الصنوبرية:', opts: [['Circadian rhythm'],['Metabolic rate'],['Blood Ca2+'],['T-cells']], ans: 0, expEn: 'Melatonin helps synchronize sleep-wake cycles.', expAr: 'يساعد الميلاتونين في تنظيم دورات النوم والاستيقاظ.' },
+          { qEn: 'Thymosins promote maturation of:', qAr: 'تعزز هرمونات الثيموسين نضج:', opts: [['T lymphocytes'],['RBCs'],['Platelets'],['Neurons']], ans: 0, expEn: 'The thymus trains T cells for immune defense.', expAr: 'تدرب الغدة الزعترية الخلايا التائية للمناعة.' },
+          { qEn: 'Epinephrine is secreted by the:', qAr: 'يُفرز الإبينفرين من:', opts: [['Adrenal medulla'],['Adrenal cortex'],['Thyroid'],['Pancreas']], ans: 0, expEn: 'The adrenal medulla drives rapid fight-or-flight responses.', expAr: 'يقود لب الكظر استجابة الكر والفر السريعة.' },
+          { qEn: 'Cortisol is produced by the:', qAr: 'ينتج الكورتيزول من:', opts: [['Adrenal cortex'],['Pineal gland'],['Thymus'],['Posterior pituitary']], ans: 0, expEn: 'Cortisol is a stress hormone that raises blood glucose.', expAr: 'الكورتيزول هرمون إجهاد يرفع سكر الدم.' },
+          { qEn: 'Which hormones are released by the posterior pituitary?', qAr: 'أي هرمونات تفرزها الغدة النخامية الخلفية؟', opts: [['ADH and oxytocin'],['GH and PRL'],['TSH and ACTH'],['Insulin and glucagon']], ans: 0, expEn: 'Both are made in the hypothalamus and stored in the posterior pituitary.', expAr: 'يصنعهما تحت المهاد وتخزنهما النخامية الخلفية.' },
+          { qEn: 'Thyroxine (T4) mainly regulates:', qAr: 'ينظم الثيروكسين (T4) بشكل رئيسي:', opts: [['Metabolic rate'],['Urine pH'],['Milk letdown'],['Red blood cells']], ans: 0, expEn: 'Thyroid hormones increase cellular metabolic activity.', expAr: 'ترفع هرمونات الدرقية معدل الأيض الخلوي.' },
+          { qEn: 'Which hormones cross the plasma membrane easily?', qAr: 'أي هرمونات تعبر غشاء الخلية بسهولة؟', opts: [['Steroid hormones'],['Peptide hormones'],['Insulin'],['Glucagon']], ans: 0, expEn: 'Lipid-soluble steroids diffuse directly into target cells.', expAr: 'تنتشر الستيرويدات الدهنية مباشرة عبر الغشاء.' },
+          { qEn: 'Which control mechanism keeps hormone levels stable?', qAr: 'أي آلية تحافظ على ثبات مستويات الهرمونات؟', opts: [['Negative feedback'],['Osmosis'],['Mitosis'],['Translation']], ans: 0, expEn: 'Rising hormone levels inhibit further secretion.', expAr: 'ارتفاع مستوى الهرمون يثبط إفرازه الإضافي.' },
+          { qEn: 'Chemical signals affecting other individuals are:', qAr: 'الإشارات الكيميائية التي تؤثر على أفراد آخرين تسمى:', opts: [['Pheromones'],['Enzymes'],['Steroids'],['Antibodies']], ans: 0, expEn: 'Pheromones act externally between individuals.', expAr: 'تعمل الفيرومونات كإشارات خارجية بين الأفراد.' },
+          { qEn: 'Which hormone stimulates uterine contractions during labor?', qAr: 'أي هرمون يحفز انقباضات الرحم أثناء الولادة؟', opts: [['Oxytocin'],['Prolactin'],['Calcitonin'],['Melatonin']], ans: 0, expEn: 'Oxytocin drives uterine contractions and milk letdown.', expAr: 'يحفز الأوكسيتوسين انقباض الرحم وإدرار الحليب.' },
+          { qEn: 'Compared to nervous control, endocrine signaling is:', qAr: 'مقارنة بالجهاز العصبي، فإن الإشارات الهرمونية:', opts: [['Slower and longer-lasting'],['Faster and shorter'],['Only electrical'],['Local only']], ans: 0, expEn: 'Hormones travel in blood and cause sustained effects.', expAr: 'تنتقل الهرمونات في الدم وتحدث تأثيرات ممتدة.' }
+        ]
+      },
+      {
+        id: 'ch17',
+        number: '17',
+        titleEn: 'Reproductive System',
+        titleAr: 'الجهاز التناسلي',
+        subtitleEn: 'Male/Female Anatomy, Spermatogenesis, Ovarian & Menstrual Cycles, STIs',
+        subtitleAr: 'تشريح الذكر والأنثى وتكوين الأمشاج ودورة المبيض والطمث والأمراض المنقولة',
+        guideHtml: `
+          <div class="space-y-6">
+            ${sectionCard('1. Male Reproductive System & Hormonal Control', '1. الجهاز التناسلي الذكري والتنظيم الهرموني', `
+              <div class="grid sm:grid-cols-2 gap-4">
+                ${subCard('<strong>Testes &amp; Spermatogenesis:</strong> Seminiferous tubules produce sperm (~74 days), nourished by <strong>Sertoli cells</strong>. <strong>Interstitial (Leydig) cells</strong> secrete testosterone.', '<strong>الخصيتان وتكوين الحيوانات المنوية:</strong> الأنابيب المنوية تنتج الحيوانات المنوية بدعم خلايا سيرتولي، وخلايا لايديغ تفرز التستوستيرون.')}
+                ${subCard('<strong>Male HPG Axis:</strong> Hypothalamus (<strong>GnRH</strong>) &rarr; Pituitary releases <strong>LH</strong> (Leydig &rarr; testosterone) &amp; <strong>FSH</strong> (Sertoli &rarr; spermatogenesis). Negative feedback by testosterone &amp; <strong>inhibin</strong>.', '<strong>المحور الهرموني الذكري:</strong> GnRH يحفز LH للتستوستيرون وFSH لتكوين الحيوانات المنوية، مع تغذية راجعة سلبية.')}
+              </div>
+              ${tableBlock('Structure / التركيب', 'Role in Male Reproductive System / الدور والوظيفة', [
+                { termEn: 'Epididymis & Vas Deferens', termAr: 'البربخ والأسهر', descEn: 'Epididymis stores &amp; matures sperm. Vas deferens transports sperm to the ejaculatory duct &amp; urethra.', descAr: 'البربخ ينضج ويخزن الحيوانات المنوية، والأسهر ينقلها للقناة القاذفة فالإحليل.' },
+                { termEn: 'Seminal Vesicles & Prostate', termAr: 'الحويصلات المنوية والبروستاتا', descEn: 'Seminal vesicles add <strong>fructose</strong> &amp; prostaglandins. Prostate adds milky alkaline buffer (~pH 7.5 semen).', descAr: 'الحويصلات تضيف الفركتوز والبروستاغلاندينات؛ والبروستاتا تضيف سائلاً قلوياً.' }
+              ])}
+            `)}
+
+            ${sectionCard('2. Female Anatomy, Ovarian & Uterine Cycles', '2. تشريح الجهاز الأنثوي ودورة المبيض والرحم', `
+              <div class="grid sm:grid-cols-2 gap-4">
+                ${subCard('<strong>Ovarian Cycle (28 days):</strong> <em>Follicular (1–13)</em>: FSH &amp; estrogen. <em>Ovulation (Day 14)</em>: <strong>LH surge</strong>. <em>Luteal (15–28)</em>: <strong>corpus luteum</strong> secretes progesterone.', '<strong>دورة المبيض (28 يوماً):</strong> الطور الجريبي (FSH)، الإباضة يوم 14 (LH)، الطور الأصفري (الجسم الأصفر يفرز البروجسترون).')}
+                ${subCard('<strong>Uterine Cycle:</strong> <em>Menstruation (1–5)</em>: endometrium sheds. <em>Proliferative (6–13)</em>: estrogen rebuilds. <em>Secretory (15–28)</em>: progesterone thickens lining for implantation.', '<strong>دورة الرحم:</strong> الحيض (1–5)، التكاثري (6–13)، الإفرازي (15–28 لتهيئة الانغراس).')}
+              </div>
+            `)}
+
+            ${sectionCard('3. Fertilization, Contraception & STIs', '3. الإخصاب ومنع الحمل والأمراض المنقولة جنسياً', `
+              <div class="grid sm:grid-cols-2 gap-4">
+                ${subCard('<strong>Fertilization &amp; Placenta:</strong> Acrosome enzymes digest egg coat in oviduct (viable 6–24 hrs). Fusion yields <strong>zygote (2n=46)</strong>. Placenta secretes <strong>HCG</strong>.', '<strong>الإخصاب والمشيمة:</strong> إنزيمات الأكروسوم تخترق البويضة ويتكون اللاقحة (2n=46)، وتفرز المشيمة HCG.')}
+                ${subCard('<strong>Contraception &amp; STIs:</strong> Bacterial STIs (chlamydia, gonorrhea, syphilis) are treatable with antibiotics; viral STIs (HIV/AIDS, HPV, herpes) are managed/prevented.', '<strong>منع الحمل والأمراض المنقولة:</strong> البكتيرية تُعالج بالمضادات الحيوية والفيروسية تُدار ولا تُشفى تماماً.')}
+              </div>
+            `)}
+          </div>
+        `,
+        storyTitleEn: 'ARC IV: THE GREAT JOURNEY',
+        storyTitleAr: 'الفصل الرابع: الرحلة الكبرى',
+        storyPanels: [
+          { num: 'PANEL 01', speaker: 'SPERM WARRIOR', quoteEn: 'Fueled by fructose, mitochondria roaring in the Middle Piece, Acrosome enzymes ready!', quoteAr: 'تزودنا بالفركتوز، الميتوكوندريا تعمل بكامل طاقتها، وإنزيمات الأكروسوم جاهزة!', narrationEn: 'Mature sperm exit the epididymis and travel through the vas deferens.', narrationAr: 'تخرج الحيوانات المنوية الناضجة من البربخ وتنتقل عبر الأسهر.', svg: 'ch17_p1' },
+          { num: 'PANEL 02', speaker: 'ZYGOTE FORMATION', quoteEn: 'Fertilization achieved in the uterine tube! Haploid (n) + Haploid (n) = Diploid Zygote (2n=46)!', quoteAr: 'تم الإخصاب في قناة فالوب! أحادي (n) + أحادي (n) = لاقحة ثنائية المجموعة (2n=46)!', narrationEn: 'The placenta later secretes HCG to sustain pregnancy.', narrationAr: 'تفرز المشيمة لاحقاً هرمون HCG لدعم الحمل.', svg: 'ch17_p2' }
+        ],
+        mcqs: [
+          { qEn: 'Which cells produce testosterone in the testes?', qAr: 'أي خلايا تنتج التستوستيرون في الخصيتين؟', opts: [['Leydig (interstitial) cells'],['Sertoli cells'],['Follicle cells'],['Polar bodies']], ans: 0, expEn: 'Interstitial cells lie between seminiferous tubules.', expAr: 'تقع خلايا لايديغ بين الأنابيب المنوية وتفرز التستوستيرون.' },
+          { qEn: 'Where do sperm mature and stay stored?', qAr: 'أين تنضج وتخزن الحيوانات المنوية؟', opts: [['Epididymis'],['Vas deferens'],['Prostate'],['Urethra']], ans: 0, expEn: 'Sperm gain motility and mature in the epididymis.', expAr: 'تكتسب الحيوانات المنوية قدرتها على الحركة في البربخ.' },
+          { qEn: 'Which sugar in semen supplies energy for sperm?', qAr: 'أي سكر في السائل المنوي يزود الحيوانات المنوية بالطاقة؟', opts: [['Fructose'],['Glucose'],['Lactose'],['Starch']], ans: 0, expEn: 'Seminal vesicles secrete fructose.', expAr: 'تفرز الحويصلات المنوية سكر الفركتوز.' },
+          { qEn: 'Which structure on the sperm head contains digestive enzymes?', qAr: 'أي تركيب على رأس الحيوان المنوي يحتوي إنزيمات هاضمة؟', opts: [['Acrosome'],['Flagellum'],['Middle piece'],['Centromere']], ans: 0, expEn: 'Acrosomal enzymes help penetrate the egg coat.', expAr: 'تساعد إنزيمات الأكروسوم في اختراق غلاف البويضة.' },
+          { qEn: 'Where does fertilization normally occur?', qAr: 'أين يحدث الإخصاب عادة؟', opts: [['Uterine tube (oviduct)'],['Ovary'],['Uterus'],['Vagina']], ans: 0, expEn: 'Fertilization typically occurs in the upper uterine tube.', expAr: 'يحدث الإخصاب غالباً في الجزء العلوي من قناة فالوب.' },
+          { qEn: 'Which uterine layer hosts embryo implantation?', qAr: 'أي طبقة من الرحم تستضيف انغراس الجنين؟', opts: [['Endometrium'],['Cervix'],['Fimbriae'],['Peritoneum']], ans: 0, expEn: 'The thickened endometrium supports implantation.', expAr: 'تدعم بطانة الرحم السميكة انغراس الجنين.' },
+          { qEn: 'Which hormone is detected in home pregnancy tests?', qAr: 'أي هرمون يكشفه اختبار الحمل المنزلي؟', opts: [['HCG'],['FSH'],['LH'],['PRL']], ans: 0, expEn: 'The placenta secretes human chorionic gonadotropin (HCG).', expAr: 'تفرز المشيمة هرمون HCG عند حدوث الحمل.' },
+          { qEn: 'Which structures sweep the released egg into the oviduct?', qAr: 'أي تراكيب تجرف البويضة إلى داخل قناة فالوب؟', opts: [['Fimbriae'],['Epididymis'],['Scrotum'],['Corpus luteum']], ans: 0, expEn: 'Fimbriae are finger-like projections on the uterine tube.', expAr: 'الأهداب امتدادات إصبعية تلتقط البويضة.' },
+          { qEn: 'How many functional eggs are produced per oogenesis sequence?', qAr: 'كم بويضة وظيفية تنتج من عملية تكوين البويضات الواحدة؟', opts: [['1'],['2'],['3'],['4']], ans: 0, expEn: 'Meiosis yields one large egg and polar bodies.', expAr: 'ينتج الانقسام المنصف بويضة واحدة وأجساماً قطبية.' },
+          { qEn: 'What is the approximate pH of human semen?', qAr: 'ما هو الأس الهيدروجيني التقريبي للسائل المنوي؟', opts: [['~7.5'],['~3.5'],['~5.0'],['~10.0']], ans: 0, expEn: 'Semen is slightly alkaline to neutralize vaginal acidity.', expAr: 'السائل المنوي قلوي قليلاً لمعادلة حموضة المهبل.' },
+          { qEn: 'What is the chromosome number of a human zygote?', qAr: 'ما هو عدد الكروموسومات في اللاقحة البشرية؟', opts: [['46 (2n)'],['23 (n)'],['92 (4n)'],['44']], ans: 0, expEn: 'Fusion of two haploid gametes restores diploid number 46.', expAr: 'اندماج مشيجين أحاديين يعيد العدد الثنائي 46.' },
+          { qEn: 'Which gland secretes prostaglandins into semen?', qAr: 'أي غدة تفرز البروستاغلاندينات في السائل المنوي؟', opts: [['Seminal vesicles'],['Thyroid'],['Pituitary'],['Kidney']], ans: 0, expEn: 'Prostaglandins stimulate uterine contractions aiding sperm movement.', expAr: 'تحفز البروستاغلاندينات انقباضات الرحم لدعم حركة الحيوانات المنوية.' },
+          { qEn: 'Which cells nourish developing sperm inside seminiferous tubules?', qAr: 'أي خلايا تغذي الحيوانات المنوية النامية؟', opts: [['Sertoli cells'],['Leydig cells'],['Astrocytes'],['RBCs']], ans: 0, expEn: 'Sertoli cells support and nourish spermatogenesis.', expAr: 'تدعم خلايا سيرتولي وتغذي الحيوانات المنوية أثناء نموها.' },
+          { qEn: 'After ovulation, the empty follicle becomes the:', qAr: 'بعد الإباضة يتحول الجريب الفارغ إلى:', opts: [['Corpus luteum'],['Zygote'],['Placenta'],['Cervix']], ans: 0, expEn: 'The corpus luteum secretes progesterone and estrogen.', expAr: 'يفرز الجسم الأصفر البروجسترون والإستروجين.' },
+          { qEn: 'How long is an ovulated egg typically viable for fertilization?', qAr: 'كم تبقى البويضة صالحة للإخصاب عادة؟', opts: [['6–24 hours'],['7 days'],['1 month'],['1 hour']], ans: 0, expEn: 'Fertilization must occur within about 6 to 24 hours.', expAr: 'يجب أن يتم الإخصاب خلال نحو 6 إلى 24 ساعة.' },
+          { qEn: 'Which structure supplies ATP inside the sperm middle piece?', qAr: 'أي عضية توفر ATP في القطعة الوسطى للحيوان المنوي؟', opts: [['Mitochondria'],['Ribosomes'],['Lysosomes'],['Nucleus']], ans: 0, expEn: 'Mitochondria power flagellar propulsion.', expAr: 'توفر الميتوكوندريا الطاقة لحركة الذيل.' },
+          { qEn: 'Which hormone triggers milk letdown during nursing?', qAr: 'أي هرمون يحفز تدفق وإدرار الحليب أثناء الرضاعة؟', opts: [['Oxytocin'],['Prolactin'],['FSH'],['LH']], ans: 0, expEn: 'Oxytocin contracts cells around milk ducts.', expAr: 'يقبض الأوكسيتوسين الخلايا المحيطة بقنوات الحليب.' },
+          { qEn: 'Why do testes descend into the scrotum?', qAr: 'لماذا تنزل الخصيتان إلى كيس الصفن؟', opts: [['Temperature regulation'],['Produce urine'],['Store RBCs'],['Digestion']], ans: 0, expEn: 'Sperm production requires a temperature slightly below core body temp.', expAr: 'يتطلب تكوين الحيوانات المنوية حرارة أقل قليلاً من حرارة الجسم.' },
+          { qEn: 'About how many days does human spermatogenesis take?', qAr: 'كم يوماً تقريباً تستغرق عملية تكوين الحيوانات المنوية؟', opts: [['~74 days'],['7 days'],['365 days'],['24 hours']], ans: 0, expEn: 'Full maturation takes roughly 74 days.', expAr: 'يستغرق النضج الكامل نحو 74 يوماً.' },
+          { qEn: 'Which hormone stimulates ovulation in females?', qAr: 'أي هرمون يحفز الإباضة لدى الإناث؟', opts: [['LH surge'],['ADH'],['Insulin'],['PTH']], ans: 0, expEn: 'A mid-cycle surge of luteinizing hormone triggers ovulation.', expAr: 'يؤدي الارتفاع المفاجئ في LH إلى إطلاق البويضة.' }
+        ]
+      },
+      {
+        id: 'ch19',
+        number: '19',
+        titleEn: 'Patterns of Chromosome Inheritance',
+        titleAr: 'أنماط الوراثة الكروموسومية',
+        subtitleEn: 'Cell Cycle, Mitosis, Meiosis, Aneuploidy, Structural Mutations & Screening',
+        subtitleAr: 'دورة الخلية والانقسام المتساوي والمنصف والطفرات الكروموسومية والفحص الوراثي',
+        guideHtml: `
+          <div class="space-y-6">
+            ${sectionCard('1. Chromosomes, Cell Cycle & Checkpoints', '1. الكروموسومات ودورة الخلية ونقاط التفتيش', `
+              <div class="grid sm:grid-cols-2 gap-4">
+                ${subCard('<strong>Karyotype &amp; Chromosome Count:</strong> Humans have <strong>46 chromosomes (23 pairs)</strong>: 22 pairs autosomes + 1 pair sex chromosomes (XX female, XY male; Y carries <strong>SRY gene</strong>). Somatic = <strong>2n=46</strong>; gametes = <strong>n=23</strong>.', '<strong>النمط النووي:</strong> 46 كروموسوماً (22 زوجاً جسدياً وزوجاً جنسياً). الجسمية ثنائية (2n) والأمشاج أحادية (n).')}
+                ${subCard('<strong>Interphase &amp; Checkpoints:</strong> <em>G1</em> (growth), <strong><em>S phase</em> (DNA replication)</strong>, <em>G2</em> (prep). <em>G0</em> is resting state. <strong>p53</strong> guards checkpoints or triggers <strong>apoptosis</strong>.', '<strong>الطور البيني ونقاط التفتيش:</strong> G1 (نمو)، S (تضاعف DNA)، G2 (تهيئة). يحرس p53 نقطة التفتيش أو يحفز الموت المبرمج.')}
+              </div>
+            `)}
+
+            ${sectionCard('2. Mitosis & Meiosis Step-by-Step Diagrams', '2. مخططات الانقسام المتساوي والمنصف خطوة بخطوة', `
+              <div class="overflow-x-auto">${SVG_ART.ch19_mitosis_full()}</div>
+              <div class="overflow-x-auto">${SVG_ART.ch19_meiosis1_full()}</div>
+              <div class="overflow-x-auto">${SVG_ART.ch19_meiosis2_full()}</div>
+              ${tableBlock('Feature / الصفة', 'Mitosis vs Meiosis Comparison / المقارنة', [
+                { termEn: 'Divisions & Cells', termAr: 'الانقسامات والخلايا', descEn: 'Mitosis: <strong>1 division &rarr; 2 identical diploid (2n)</strong>. Meiosis: <strong>2 divisions &rarr; 4 diverse haploid (n)</strong>.', descAr: 'المتساوي: انقسام واحد لخليتين متطابقتين (2n). المنصف: انقسامان لأربع خلايا مختلفة (n).' },
+                { termEn: 'Crossing-Over & Purpose', termAr: 'العبور والغرض', descEn: 'Mitosis: No crossing-over (growth &amp; repair). Meiosis: <strong>Crossing-over in Prophase I</strong> (gametes &amp; genetic variation).', descAr: 'المتساوي للنمو والإصلاح بدون عبور. المنصف للأمشاج والتنوع الوراثي بالعبور في التمهيدي الأول.' }
+              ])}
+            `)}
+
+            ${sectionCard('3. Nondisjunction, Structural Mutations & Screening', '3. عدم الانفصال والطفرات التركيبية والفحص الوراثي', `
+              <div class="grid sm:grid-cols-2 gap-4">
+                ${subCard('<strong>Aneuploidy:</strong> <strong>Down syndrome (Trisomy 21)</strong>, <strong>Turner (XO)</strong>, <strong>Klinefelter (XXY)</strong>, Jacobs (XYY), Triple-X (XXX).', '<strong>اختلال العدد الكروموسومي:</strong> متلازمة داون (تثلث 21)، تيرنر (XO)، كلاينفلتر (XXY)، جاكوبس، والثلاثي إكس.')}
+                ${subCard('<strong>Mutations &amp; Screening:</strong> Deletion (<strong>Cri-du-chat</strong> chr 5), Duplication, Inversion, Translocation (<strong>Philadelphia chromosome</strong>). Screening: <strong>Amniocentesis</strong> (wk 14–16) &amp; <strong>CVS</strong> (wk 8–10).', '<strong>الطفرات والفحص:</strong> الحذف (مواء القطة)، التضاعف، الانقلاب، والانتقال (كروموسوم فيلادلفيا). الفحص: بزل السلى (14–16) وCVS (8–10).')}
+              </div>
+            `)}
+          </div>
+        `,
+        storyTitleEn: 'ARC V: THE ARENA OF DIVISION',
+        storyTitleAr: 'الفصل الخامس: ساحة الانقسام',
+        storyPanels: [
+          { num: 'PANEL 01', speaker: 'GUARD P53', quoteEn: 'Checkpoints cleared! Align along the Metaphase Plate before the centromeres split!', quoteAr: 'اجتزتم نقاط التفتيش! اصطفوا عند خط الاستواء قبل انقسام السنتروميرات!', narrationEn: 'Metaphase lines up chromosomes for equal separation during anaphase.', narrationAr: 'يصف الطور الاستوائي الكروموسومات لضمان توزيع متساوٍ.', svg: 'ch19_p1' },
+          { num: 'PANEL 02', speaker: 'MITOSIS SQUAD', quoteEn: 'One division complete! Sister chromatids separate cleanly to build 2 identical diploid (2n) daughter cells.', quoteAr: 'اكتمل الانقسام المتساوي! انفصلت الكروماتيدات الشقيقة لإنتاج خليتين متطابقتين ثنائيتي المجموعة (2n).', narrationEn: 'Interphase &rarr; Prophase &rarr; Metaphase &rarr; Anaphase &rarr; Telophase &amp; Cytokinesis.', narrationAr: 'البيني &larr; التمهيدي &larr; الاستوائي &larr; الانفصالي &larr; النهائي والسيتوبلازمي.', svg: 'ch19_mitosis_full' },
+          { num: 'PANEL 03', speaker: 'PROPHASE I', quoteEn: 'Homologous pairs unite—execute Crossing-Over for genetic variation!', quoteAr: 'تحدت الأزواج المتماثلة—نفذوا العبور الوراثي للتنوع الجيني!', narrationEn: 'Crossing-over shuffles alleles between homologous chromosomes.', narrationAr: 'يبدّل العبور الوراثي الجينات بين الكروموسومات المتماثلة.', svg: 'ch19_p2' },
+          { num: 'PANEL 04', speaker: 'MEIOSIS I', quoteEn: 'Reduction division! Separate homologous chromosomes first so each cell drops from 2n to n!', quoteAr: 'انقسام اختزالي! افصلوا الكروموسومات المتماثلة أولاً ليصبح كل منهما أحادي المجموعة (n)!', narrationEn: 'Meiosis I reduces chromosome count while keeping sister chromatids attached.', narrationAr: 'يختزل المنصف الأول عدد الكروموسومات مع بقاء الكروماتيدات الشقيقة متصلة.', svg: 'ch19_meiosis1_full' },
+          { num: 'PANEL 05', speaker: 'MEIOSIS II', quoteEn: 'Final round! Split the sister chromatids to yield 4 genetically unique haploid gametes (n)!', quoteAr: 'الجولة الأخيرة! افصلوا الكروماتيدات الشقيقة لإنتاج 4 أمشاج أحادية مختلفة وراثياً (n)!', narrationEn: 'Meiosis II produces four genetically diverse gametes ready for fertilization.', narrationAr: 'ينتج المنصف الثاني أربعة أمشاج متنوعة وراثياً جاهزة للإخصاب.', svg: 'ch19_meiosis2_full' }
+        ],
+        mcqs: [
+          { qEn: 'During which phase does DNA replication occur?', qAr: 'في أي طور يحدث تضاعف DNA؟', opts: [['S phase'],['G1 phase'],['G2 phase'],['M phase']], ans: 0, expEn: 'S stands for DNA synthesis.', expAr: 'يشير حرف S إلى تخليق وتضاعف DNA.' },
+          { qEn: 'How many pairs of autosomes are in a human somatic cell?', qAr: 'كم زوجاً من الكروموسومات الجسدية في الخلية الجسمية؟', opts: [['22 pairs'],['23 pairs'],['44 pairs'],['46 pairs']], ans: 0, expEn: '22 pairs are autosomes and 1 pair is sex chromosomes.', expAr: '22 زوجاً جسدياً وزوج واحد جنسي.' },
+          { qEn: 'Which gene on the Y chromosome triggers testes development?', qAr: 'أي جين على الكروموسوم Y يحفز نمو الخصيتين؟', opts: [['SRY'],['p53'],['ADH'],['EPO']], ans: 0, expEn: 'SRY is the sex-determining region of Y.', expAr: 'جين SRY مسؤول عن تحديد الذكورة.' },
+          { qEn: 'Chromosomes align at the equator during:', qAr: 'تصطف الكروموسومات عند خط الاستواء خلال:', opts: [['Metaphase'],['Prophase'],['Anaphase'],['Telophase']], ans: 0, expEn: 'Metaphase aligns chromosomes along the metaphase plate.', expAr: 'تنتظم الكروموسومات وسط الخلية في الطور الاستوائي.' },
+          { qEn: 'Sister chromatids separate during:', qAr: 'تنفصل الكروماتيدات الشقيقة خلال:', opts: [['Anaphase'],['Metaphase'],['Prophase'],['G1']], ans: 0, expEn: 'Centromeres split in anaphase.', expAr: 'تنقسم السنتروميرات في الطور الانفصالي.' },
+          { qEn: 'Crossing-over occurs during:', qAr: 'يحدث العبور الوراثي خلال:', opts: [['Prophase I of meiosis'],['Mitosis'],['Anaphase II'],['Cytokinesis']], ans: 0, expEn: 'Homologous pairs swap segments in prophase I.', expAr: 'تتبادل الكروموسومات المتماثلة قطعاً في التمهيدي الأول.' },
+          { qEn: 'Meiosis produces:', qAr: 'ينتج عن الانقسام المنصف:', opts: [['4 diverse haploid cells'],['2 identical diploid cells'],['4 diploid cells'],['2 haploid cells']], ans: 0, expEn: 'Two divisions reduce chromosome count from 2n to n.', expAr: 'ينتج انقسامان متتاليان أربع خلايا أحادية مختلفة وراثياً.' },
+          { qEn: 'Which protein guards the G1 checkpoint?', qAr: 'أي بروتين يحرس نقطة التفتيش G1؟', opts: [['p53'],['Insulin'],['Ligase'],['AChE']], ans: 0, expEn: 'p53 halts division if DNA is damaged.', expAr: 'يوقف p53 الانقسام عند تلف DNA.' },
+          { qEn: 'Genes that normally inhibit cell division are:', qAr: 'الجينات التي تثبط الانقسام الخلوي عادة هي:', opts: [['Tumor suppressor genes'],['Proto-oncogenes'],['Codons'],['Ribosomes']], ans: 0, expEn: 'Loss of tumor suppressors promotes cancer.', expAr: 'تعطل الجينات الكابتة للأورام يسهم في السرطان.' },
+          { qEn: 'The resting state for mature nerve cells is:', qAr: 'طور السكون للخلايا العصبية الناضجة هو:', opts: [['G0 phase'],['S phase'],['Metaphase'],['Telophase']], ans: 0, expEn: 'Neurons exit the cycle into G0.', expAr: 'تخرج الخلايا العصبية من الدورة إلى طور G0.' },
+          { qEn: 'Where do sister chromatids join together?', qAr: 'أين تتصل الكروماتيدات الشقيقة ببعضها؟', opts: [['Centromere'],['Ribosome'],['Nucleolus'],['Golgi']], ans: 0, expEn: 'The centromere holds sister chromatids together.', expAr: 'يربط السنترومير الكروماتيدين الشقيقين.' },
+          { qEn: 'Programmed cell death is known as:', qAr: 'يُعرف الموت الخلوي المبرمج باسم:', opts: [['Apoptosis'],['Synapsis'],['Osmosis'],['Filtration']], ans: 0, expEn: 'Apoptosis safely removes damaged cells.', expAr: 'تزيل الاستماتة الخلايا التالفة بأمان.' },
+          { qEn: 'Cytokinesis in animal cells forms a:', qAr: 'يكون الانقسام السيتوبلازمي في الخلية الحيوانية:', opts: [['Cleavage furrow'],['Cell plate'],['Spindle'],['Capsule']], ans: 0, expEn: 'An actin ring pinches the animal cell in two.', expAr: 'تضغط حلقة الأكتين الخلية لتقسمها إلى اثنتين.' },
+          { qEn: 'DNA wrapped with proteins forms:', qAr: 'يشكل DNA الملتف مع البروتينات:', opts: [['Chromatin'],['ATP'],['mRNA'],['Glycogen']], ans: 0, expEn: 'Chromatin condenses into visible chromosomes during prophase.', expAr: 'يتكثف الكروماتين إلى كروموسومات مرئية في التمهيدي.' },
+          { qEn: 'What is the purpose of mitosis in humans?', qAr: 'ما الغرض من الانقسام المتساوي في الإنسان؟', opts: [['Growth and tissue repair'],['Gamete production'],['Hormone secretion'],['Urine formation']], ans: 0, expEn: 'Mitosis produces identical body cells.', expAr: 'ينتج الانقسام المتساوي خلايا جسمية متطابقة.' },
+          { qEn: 'Genes that normally stimulate cell division are:', qAr: 'الجينات التي تحفز الانقسام الخلوي عادة هي:', opts: [['Proto-oncogenes'],['Tumor suppressors'],['Anticodons'],['Histones']], ans: 0, expEn: 'Mutated proto-oncogenes become oncogenes.', expAr: 'تتحول عند طفرتها إلى جينات مسرطنة.' },
+          { qEn: 'Which phase reforms the nuclear envelopes?', qAr: 'في أي طور تتكون الأغلفة النووية من جديد؟', opts: [['Telophase'],['Prophase'],['Metaphase'],['Anaphase']], ans: 0, expEn: 'Telophase wraps separated chromosomes in new nuclei.', expAr: 'يحاط كل مجموعة كروموسومات بغلاف نووي جديد.' },
+          { qEn: 'How many cell divisions occur in meiosis?', qAr: 'كم عدد الانقسامات الخلوية في الانقسام المنصف؟', opts: [['2'],['1'],['3'],['4']], ans: 0, expEn: 'Meiosis I and Meiosis II.', expAr: 'المنصف الأول والمنصف الثاني.' },
+          { qEn: 'Uncontrolled cell division leads to:', qAr: 'يؤدي الانقسام الخلوي غير المنضبط إلى:', opts: [['Cancer'],['Anemia'],['Diabetes'],['Meningitis']], ans: 0, expEn: 'Loss of checkpoint control causes tumors.', expAr: 'فقدان السيطرة على نقاط التفتيش يسبب الأورام.' },
+          { qEn: 'A human egg or sperm cell is:', qAr: 'تكون البويضة أو الحيوان المنوي البشري:', opts: [['Haploid (n=23)'],['Diploid (2n=46)'],['Triploid'],['Tetraploid']], ans: 0, expEn: 'Gametes carry one set of 23 chromosomes.', expAr: 'تحمل الأمشاج مجموعة واحدة من 23 كروموسوماً.' }
+        ]
+      },
+      {
+        id: 'ch22',
+        number: '22',
+        titleEn: 'DNA Biology & Technology',
+        titleAr: 'بيولوجيا الحمض النووي والتقنية الحيوية',
+        subtitleEn: 'Replication, Transcription, Translation, Gene Regulation, Mutations & CRISPR',
+        subtitleAr: 'التضاعف والنسخ والترجمة وتنظيم الجينات والطفرات وتقنيات DNA',
+        guideHtml: `
+          <div class="space-y-6">
+            ${sectionCard('1. DNA Structure & Semiconservative Replication', '1. تركيب DNA والتضاعف شبه المحافظ', `
+              <div class="grid sm:grid-cols-2 gap-4">
+                ${subCard('<strong>Double Helix &amp; Base Pairing:</strong> Nucleotide = phosphate + <strong>deoxyribose</strong> + base. Antiparallel strands (5\'&rarr;3\' &amp; 3\'&rarr;5\'). <strong>A–T (2 bonds)</strong>, <strong>G–C (3 bonds)</strong>.', '<strong>اللولب المزدوج:</strong> النيوكليوتيد = فوسفات + سكر منقوص الأكسجين + قاعدة. يرتبط A مع T برابطتين وG مع C بثلاث روابط.')}
+                ${subCard('<strong>Replication Machinery:</strong> <strong>DNA helicase</strong> unzips &rarr; <strong>DNA polymerase</strong> builds leading strand &amp; lagging <strong>Okazaki fragments</strong> &rarr; <strong>DNA ligase</strong> seals gaps. Yields 1 old + 1 new strand.', '<strong>آلية التضاعف:</strong> الهيليكاز يفك اللولب، البوليميراز يبني الشريط القائد وقطع أوكازاكي، والليغاز يربط الفجوات.')}
+              </div>
+            `)}
+
+            ${sectionCard('2. Transcription, Translation & Gene Regulation', '2. النسخ والترجمة وتنظيم الجينات', `
+              <div class="grid sm:grid-cols-2 gap-4">
+                ${subCard('<strong>Transcription (Nucleus):</strong> <em>RNA polymerase</em> builds pre-mRNA (uses <strong>U</strong> instead of T). Adds 5\' cap &amp; poly-A tail; splices out <strong>introns</strong> and keeps <strong>exons</strong>.', '<strong>النسخ (النواة):</strong> يبني بوليميراز RNA شريط mRNA وتُزال الإنترونات وتبقى الإكسونات.')}
+                ${subCard('<strong>Translation (Ribosomes):</strong> 64 codons: <strong>AUG</strong> (start), <strong>UAA/UAG/UGA</strong> (stop). Ribosome <strong>A, P, E sites</strong> match tRNA anticodons to assemble proteins.', '<strong>الترجمة (الريبوسومات):</strong> 64 كودوناً؛ البدء AUG والإيقاف UAA/UAG/UGA. مواقع A وP وE تبني البروتين.')}
+              </div>
+            `)}
+
+            ${sectionCard('3. Mutations & Modern DNA Technology', '3. الطفرات والتقنيات الحيوية الحديثة',
+              tableBlock('Topic / الموضوع', 'Key Details & Applications / التفاصيل والتطبيقات', [
+                { termEn: 'Point & Frameshift Mutations', termAr: 'الطفرات النقطية والإزاحة', descEn: 'Point: <strong>silent</strong>, <strong>missense</strong>, <strong>nonsense</strong>. Frameshift: <strong>insertion</strong> or <strong>deletion</strong>.', descAr: 'النقطية: صامتة، مغلوطة، غير منطقية. الإزاحة: إضافة أو حذف قاعدة.' },
+                { termEn: 'Biotechnology Tools', termAr: 'أدوات التقنية الحيوية', descEn: '<strong>PCR</strong> (amplifies DNA), <strong>Gel electrophoresis</strong> (separates by size), <strong>CRISPR-Cas9</strong> (gene editing), <strong>Gene therapy</strong>.', descAr: 'PCR لمضاعفة DNA، الفصل الكهربائي الهلامي، تحرير الجينات CRISPR-Cas9، والعلاج الجيني.' }
+              ])
+            )}
+          </div>
+        `,
+        storyTitleEn: 'ARC VI: THE BLUEPRINT HEIST',
+        storyTitleAr: 'الفصل السادس: سرقة المخطط الوراثي',
+        storyPanels: [
+          { num: 'PANEL 01', speaker: 'COMMANDER HELICASE', quoteEn: 'Unzipping the double helix! Polymerase, build the leading strand—Ligase, seal the Okazaki fragments!', quoteAr: 'فك اللولب المزدوج! أيها البوليميراز ابنِ الشريط القائد—وأيها الليغاز الحم قطع أوكازاكي!', narrationEn: 'Semiconservative replication yields one old strand and one new strand per helix.', narrationAr: 'يعطي التضاعف شبه المحافظ شريطاً قديماً وآخر جديداً في كل حلزون.', svg: 'ch22_p1' },
+          { num: 'PANEL 02', speaker: 'RIBOSOME FACTORY', quoteEn: 'Docking at AUG in the P site! tRNA couriers, deliver amino acids until the stop codon appears!', quoteAr: 'الالتحام عند AUG في الموقع P! انقلوا الأحماض الأمينية حتى يظهر كودون الإيقاف!', narrationEn: 'Translation converts mRNA codons into functional proteins.', narrationAr: 'تحول الترجمة كودونات mRNA إلى بروتينات وظيفية.', svg: 'ch22_p2' }
+        ],
+        mcqs: [
+          { qEn: 'Which sugar is found in DNA nucleotides?', qAr: 'أي سكر يوجد في نيوكليوتيدات DNA؟', opts: [['Deoxyribose'],['Ribose'],['Glucose'],['Fructose']], ans: 0, expEn: 'DNA contains deoxyribose; RNA contains ribose.', expAr: 'يحتوي DNA على رايبوز منقوص الأكسجين.' },
+          { qEn: 'How many hydrogen bonds join G and C?', qAr: 'كم رابطة هيدروجينية تربط G وC؟', opts: [['3'],['2'],['1'],['4']], ans: 0, expEn: 'G-C has 3 hydrogen bonds; A-T has 2.', expAr: 'ترتبط G وC بثلاث روابط هيدروجينية.' },
+          { qEn: 'Which enzyme unzips the DNA double helix?', qAr: 'أي إنزيم يفك اللولب المزدوج لـ DNA؟', opts: [['DNA helicase'],['DNA ligase'],['RNA polymerase'],['AChE']], ans: 0, expEn: 'Helicase breaks hydrogen bonds between strands.', expAr: 'يكسر الهيليكاز الروابط الهيدروجينية بين الشريطين.' },
+          { qEn: 'Which enzyme seals Okazaki fragments?', qAr: 'أي إنزيم يربط قطع أوكازاكي؟', opts: [['DNA ligase'],['DNA helicase'],['Pepsin'],['Renin']], ans: 0, expEn: 'Ligase welds the sugar-phosphate backbone.', expAr: 'يلحم الليغاز العمود الفقري السكري الفوسفاتي.' },
+          { qEn: 'Which base is in RNA instead of Thymine?', qAr: 'أي قاعدة توجد في RNA بدلاً من الثايمين؟', opts: [['Uracil'],['Cytosine'],['Adenine'],['Guanine']], ans: 0, expEn: 'RNA uses Uracil (U) to pair with Adenine.', expAr: 'يستخدم RNA قاعدة اليوراسيل بدلاً من الثايمين.' },
+          { qEn: 'Which RNA carries amino acids to the ribosome?', qAr: 'أي نوع من RNA يحمل الأحماض الأمينية للريبوسوم؟', opts: [['tRNA'],['mRNA'],['rRNA'],['snRNA']], ans: 0, expEn: 'Transfer RNA (tRNA) matches anticodons to mRNA codons.', expAr: 'ينقل tRNA الأحماض الأمينية عبر مضاد الكودون.' },
+          { qEn: 'Which is the start codon for translation?', qAr: 'ما هو كودون البدء للترجمة؟', opts: [['AUG'],['UAA'],['UAG'],['UGA']], ans: 0, expEn: 'AUG codes for methionine and starts translation.', expAr: 'يشفر AUG للميثيونين ويبدأ الترجمة.' },
+          { qEn: 'Which of the following is a stop codon?', qAr: 'أي مما يلي كودون إيقاف؟', opts: [['UAA'],['AUG'],['GGG'],['UUU']], ans: 0, expEn: 'UAA, UAG, and UGA terminate translation.', expAr: 'UAA وUAG وUGA توقف عملية الترجمة.' },
+          { qEn: 'Where does transcription occur in eukaryotes?', qAr: 'أين يحدث النسخ في حقيقيات النوى؟', opts: [['Nucleus'],['Cytoplasm'],['Ribosome'],['Lysosome']], ans: 0, expEn: 'DNA stays in the nucleus where mRNA is synthesized.', expAr: 'يبقى DNA في النواة حيث يُبنى mRNA.' },
+          { qEn: 'DNA replication is semiconservative because each new helix has:', qAr: 'يُعد تضاعف DNA شبه محافظ لأن كل حلزون جديد يحتوي:', opts: [['1 old and 1 new strand'],['2 old strands'],['2 new strands'],['No DNA']], ans: 0, expEn: 'Each parent strand serves as a template.', expAr: 'يعمل كل شريط أصلي كقالب لبناء شريط جديد.' },
+          { qEn: 'Which RNA carries the genetic message from DNA to ribosomes?', qAr: 'أي نوع يحمل الرسالة الوراثية من DNA للريبوسوم؟', opts: [['mRNA'],['tRNA'],['rRNA'],['DNA']], ans: 0, expEn: 'Messenger RNA carries codon instructions.', expAr: 'يحمل mRNA تسلسل الكودونات.' },
+          { qEn: 'How many total codons exist in the genetic code?', qAr: 'كم إجمالي الكودونات في الشفرة الوراثية؟', opts: [['64'],['20'],['46'],['100']], ans: 0, expEn: '4^3 = 64 codons (61 code for 20 amino acids, 3 stop).', expAr: 'توجد 64 كودونة منها 3 للإيقاف.' },
+          { qEn: 'Noncoding regions removed during mRNA splicing are:', qAr: 'المناطق غير المشفرة التي تزال من mRNA تسمى:', opts: [['Introns'],['Exons'],['Codons'],['Purines']], ans: 0, expEn: 'Exons are expressed; introns are spliced out.', expAr: 'تُزال الإنترونات وتبقى الإكسونات.' },
+          { qEn: 'Purine bases in DNA are:', qAr: 'القواعد البيورينية في DNA هي:', opts: [['A and G'],['C and T'],['A and U'],['C and U']], ans: 0, expEn: 'Adenine and Guanine are double-ring purines.', expAr: 'الأدينين والجوانين بيورينات.' },
+          { qEn: 'How many hydrogen bonds join A and T?', qAr: 'كم رابطة هيدروجينية تربط A وT؟', opts: [['2'],['3'],['1'],['4']], ans: 0, expEn: 'A-T pairs share 2 hydrogen bonds.', expAr: 'يرتبط A وT برابطتين هيدروجينيتين.' },
+          { qEn: 'Which enzyme synthesizes mRNA from a DNA template?', qAr: 'أي إنزيم يصنع mRNA من قالب DNA؟', opts: [['RNA polymerase'],['DNA ligase'],['DNA helicase'],['AChE']], ans: 0, expEn: 'RNA polymerase drives transcription.', expAr: 'يقوم بوليميراز RNA بعملية النسخ.' },
+          { qEn: 'Translation takes place at the:', qAr: 'تحدث عملية الترجمة عند:', opts: [['Ribosomes'],['Nucleus'],['Golgi'],['Mitochondria']], ans: 0, expEn: 'Ribosomes have E, P, and A sites for translation.', expAr: 'تمتلك الريبوسومات مواقع E وP وA للترجمة.' },
+          { qEn: 'Short DNA segments on the lagging strand are:', qAr: 'قطع DNA القصيرة على الشريط المتأخر تسمى:', opts: [['Okazaki fragments'],['Introns'],['Exons'],['Codons']], ans: 0, expEn: 'Okazaki fragments are joined by DNA ligase.', expAr: 'تربط قطع أوكازاكي بواسطة إنزيم الليغاز.' },
+          { qEn: 'The two strands of a DNA double helix are described as:', qAr: 'يوصف شريطا حلزون DNA المزدوج بأنهما:', opts: [['Antiparallel'],['Identical'],['Single'],['Circular']], ans: 0, expEn: 'One strand runs 5\'->3\' and the other 3\'->5\'.', expAr: 'يسير كل شريط في اتجاه معاكس للآخر.' },
+          { qEn: 'Which base pairs with Adenine in RNA?', qAr: 'أي قاعدة ترتبط مع الأدينين في RNA؟', opts: [['Uracil (U)'],['Thymine (T)'],['Guanine (G)'],['Cytosine (C)']], ans: 0, expEn: 'A pairs with U in RNA.', expAr: 'يرتبط الأدينين باليوراسيل في RNA.' }
+        ]
+      }
+    ];
+
+    // =========================================================================
+    // STATE MANAGEMENT & LOCALSTORAGE PERSISTENCE
+    // =========================================================================
+    const STORAGE_KEY = 'bio112_study_studio_v2';
+    const BATCH_SIZE = 10;
+
+    const defaultState = {
+      theme: 'light',
+      activeChapterId: 'ch11',
+      activeTab: 'guide',
+      batchIndex: {},
+      answers: {},
+      completed: {}
+    };
+
+    let state = { ...defaultState };
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          state = { ...defaultState, ...parsed };
+        }
+      } catch (e) {
+        state = { ...defaultState };
+      }
+      if (state.theme === 'dark') {
+        document.documentElement.classList.add('dark');
+        themeLabel.textContent = 'LIGHT MODE';
+      } else {
+        document.documentElement.classList.remove('dark');
+        themeLabel.textContent = 'DARK MODE';
+      }
+    }
+
+    let saveTimer = null;
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        savedIndicator.classList.remove('opacity-0');
+        clearTimeout(saveTimer);
+        saveTimer = setTimeout(() => savedIndicator.classList.add('opacity-0'), 1800);
+      } catch (e) {
+        // Ignore storage errors silently
+      }
+    }
+
+    const chapterNav = document.getElementById('chapterNav');
+    const chapterHeader = document.getElementById('chapterHeader');
+    const tabContent = document.getElementById('tabContent');
+    const tabBtns = document.querySelectorAll('.tab-btn');
+    const globalProgressBar = document.getElementById('globalProgressBar');
+    const globalProgressText = document.getElementById('globalProgressText');
+    const savedIndicator = document.getElementById('savedIndicator');
+    const sidebar = document.getElementById('sidebar');
+    const sidebarBackdrop = document.getElementById('sidebarBackdrop');
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const themeToggle = document.getElementById('themeToggle');
+    const themeLabel = document.getElementById('themeLabel');
+    const resetProgressBtn = document.getElementById('resetProgressBtn');
+    const resetConfirmBox = document.getElementById('resetConfirmBox');
+    const confirmResetYes = document.getElementById('confirmResetYes');
+    const confirmResetNo = document.getElementById('confirmResetNo');
+
+    function getChapter(id) {
+      return CHAPTERS.find(c => c.id === id) || CHAPTERS[0];
+    }
+
+    function computeGlobalProgress() {
+      let totalQ = 0, correct = 0, completedCount = 0;
+      CHAPTERS.forEach(ch => {
+        totalQ += ch.mcqs.length;
+        const ans = state.answers[ch.id] || {};
+        ch.mcqs.forEach((m, i) => { if (ans[i] === m.ans) correct++; });
+        if (state.completed[ch.id]) completedCount++;
+      });
+      const quizPct = totalQ ? (correct / totalQ) * 100 : 0;
+      const chapPct = (completedCount / CHAPTERS.length) * 100;
+      const pct = Math.round((quizPct * 0.7) + (chapPct * 0.3));
+      globalProgressBar.style.width = `${pct}%`;
+      globalProgressText.textContent = `${pct}%`;
+    }
+
+    function renderSidebar() {
+      chapterNav.innerHTML = CHAPTERS.map(ch => {
+        const isActive = ch.id === state.activeChapterId;
+        const isDone = Boolean(state.completed[ch.id]);
+        const ans = state.answers[ch.id] || {};
+        let correct = 0;
+        ch.mcqs.forEach((m, i) => { if (ans[i] === m.ans) correct++; });
+        return `
+          <button type="button" data-ch="${ch.id}"
+            class="ch-nav-btn w-full text-left p-3.5 border transition ${
+              isActive
+                ? 'bg-espresso text-beige-main border-espresso dark:bg-night-text dark:text-night-main dark:border-night-text'
+                : 'bg-beige-card dark:bg-night-card border-beige-border dark:border-night-border hover:border-espresso dark:hover:border-night-text'
+            }">
+            <div class="flex items-center justify-between text-[11px] font-bold uppercase tracking-wider opacity-85">
+              <span>CHAPTER ${ch.number}${isDone ? ' • DONE' : ''}</span>
+              <span class="font-mono">${correct}/${ch.mcqs.length}</span>
+            </div>
+            <div class="font-extrabold text-sm mt-1 leading-snug">${ch.titleEn}</div>
+            <span class="ar text-xs opacity-75">${ch.titleAr}</span>
+          </button>
+        `;
+      }).join('');
+
+      document.querySelectorAll('.ch-nav-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.activeChapterId = btn.dataset.ch;
+          saveState();
+          sidebar.classList.add('-translate-x-full');
+          sidebarBackdrop.classList.add('hidden');
+          renderAll();
+        });
+      });
+    }
+
+    function renderHeader() {
+      const ch = getChapter(state.activeChapterId);
+      const isDone = Boolean(state.completed[ch.id]);
+      chapterHeader.innerHTML = `
+        <div class="flex flex-wrap items-start justify-between gap-4">
+          <div>
+            <div class="flex flex-wrap items-center gap-2 mb-2">
+              <span class="px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-widest bg-espresso text-beige-main dark:bg-night-text dark:text-night-main">Chapter ${ch.number}</span>
+              <span class="px-2.5 py-0.5 text-xs font-bold ar-inline border border-beige-border dark:border-night-border">${ch.titleAr}</span>
+            </div>
+            <h2 class="text-2xl sm:text-3xl font-black tracking-tight">${ch.titleEn}</h2>
+            <p class="text-sm text-beige-muted dark:text-night-muted mt-1">${ch.subtitleEn}</p>
+            <span class="ar text-xs text-beige-muted dark:text-night-muted">${ch.subtitleAr}</span>
+          </div>
+
+          <button id="toggleCompleteBtn" type="button"
+            class="px-4 py-2 text-xs font-extrabold uppercase tracking-wider border-2 transition ${
+              isDone
+                ? 'bg-[#1f6e6c] text-white border-[#1f6e6c]'
+                : 'border-espresso dark:border-night-text hover:bg-espresso hover:text-beige-main dark:hover:bg-night-text dark:hover:text-night-main'
+            }">
+            ${isDone ? 'Chapter Completed / مكتمل' : 'Mark Chapter Complete / تحديد كمكتمل'}
+          </button>
+        </div>
+      `;
+      document.getElementById('toggleCompleteBtn').addEventListener('click', () => {
+        state.completed[ch.id] = !state.completed[ch.id];
+        saveState();
+        renderAll();
+      });
+    }
+
+    function renderTabButtons() {
+      tabBtns.forEach(btn => {
+        const active = btn.dataset.tab === state.activeTab;
+        btn.classList.toggle('bg-espresso', active);
+        btn.classList.toggle('text-beige-main', active);
+        btn.classList.toggle('dark:bg-night-text', active);
+        btn.classList.toggle('dark:text-night-main', active);
+      });
+    }
+
+    function renderStory(ch) {
+      return `
+        <div class="space-y-6 max-w-3xl mx-auto">
+          <div class="p-4 bg-espresso text-beige-main dark:bg-night-card dark:text-night-text border-2 border-espresso dark:border-night-border text-center">
+            <div class="text-[11px] font-bold uppercase tracking-[0.2em] opacity-80">Story Mode / وضع القصة</div>
+            <div class="text-xl sm:text-2xl font-black tracking-wide mt-0.5">${ch.storyTitleEn}</div>
+            <span class="ar text-center text-sm opacity-90">${ch.storyTitleAr}</span>
+          </div>
+          ${ch.storyPanels.map(p => `
+            <article class="story-panel bg-beige-card dark:bg-night-card p-4 sm:p-5">
+              <div class="flex items-center justify-between mb-3">
+                <span class="px-2 py-0.5 bg-espresso text-beige-main dark:bg-night-text dark:text-night-main text-xs font-bold tracking-wider">${p.num}</span>
+                <span class="text-xs font-extrabold uppercase tracking-wider text-[#1f6e6c] dark:text-teal-400">${p.speaker}</span>
+              </div>
+              <div class="mb-3">${SVG_ART[p.svg] ? SVG_ART[p.svg]() : ''}</div>
+              <div class="speech-bubble bg-beige-main dark:bg-night-main p-3 text-sm font-semibold mb-3">
+                <div>"${p.quoteEn}"</div>
+                <span class="ar text-[13px] font-medium text-beige-muted dark:text-night-muted">"${p.quoteAr}"</span>
+              </div>
+              <div class="p-2.5 bg-beige-side dark:bg-night-side border-l-4 border-espresso dark:border-night-text text-xs font-bold">
+                <div>NARRATION: ${p.narrationEn}</div>
+                <span class="ar font-semibold text-beige-muted dark:text-night-muted">${p.narrationAr}</span>
+              </div>
+            </article>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    function renderQuiz(ch) {
+      if (!state.answers[ch.id]) state.answers[ch.id] = {};
+      if (state.batchIndex[ch.id] === undefined) state.batchIndex[ch.id] = 0;
+
+      const chAns = state.answers[ch.id];
+      const totalBatches = Math.ceil(ch.mcqs.length / BATCH_SIZE);
+      const currentBatch = state.batchIndex[ch.id] % totalBatches;
+      const start = currentBatch * BATCH_SIZE;
+      const end = Math.min(start + BATCH_SIZE, ch.mcqs.length);
+      const slice = ch.mcqs.slice(start, end);
+
+      let totalCorrect = 0;
+      ch.mcqs.forEach((m, i) => { if (chAns[i] === m.ans) totalCorrect++; });
+
+      return `
+        <div class="space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-4 p-4 bg-beige-card dark:bg-night-card border border-beige-border dark:border-night-border">
+            <div>
+              <div class="text-xs font-bold uppercase tracking-wider text-beige-muted dark:text-night-muted">
+                Chapter ${ch.number} Exam Bank — Set ${currentBatch + 1} of ${totalBatches} (Q${start + 1}–Q${end})
+              </div>
+              <div class="text-lg font-black mt-0.5">
+                Total Score: <span class="font-mono text-[#1f6e6c] dark:text-teal-400">${totalCorrect} / ${ch.mcqs.length}</span>
+              </div>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <button id="moreQuestionsBtn" type="button" class="px-4 py-2 text-xs font-extrabold uppercase tracking-wider bg-espresso text-beige-main dark:bg-night-text dark:text-night-main border-2 border-espresso dark:border-night-text hover:opacity-90 transition">
+                More Questions / أسئلة أخرى
+              </button>
+              <button id="resetQuizBtn" type="button" class="px-3 py-2 text-xs font-bold uppercase tracking-wider border-2 border-espresso dark:border-night-border hover:bg-espresso hover:text-beige-main transition">
+                Reset / إعادة
+              </button>
+            </div>
+          </div>
+
+          <div class="space-y-4">
+            ${slice.map((m, localIdx) => {
+              const qIdx = start + localIdx;
+              const userChoice = chAns[qIdx];
+              const isAnswered = userChoice !== undefined;
+              return `
+                <div class="p-4 sm:p-5 bg-beige-card dark:bg-night-card border border-beige-border dark:border-night-border">
+                  <div class="text-sm font-bold mb-3">
+                    <span class="font-mono text-[#1f6e6c] dark:text-teal-400 mr-1.5">Q${qIdx + 1}.</span>${m.qEn}
+                  </div>
+                  <div class="grid sm:grid-cols-2 gap-2.5">
+                    ${m.opts.map((opt, oIdx) => {
+                      let cls = 'border-beige-border dark:border-night-border bg-beige-main/50 dark:bg-night-main hover:border-espresso dark:hover:border-night-text';
+                      if (isAnswered) {
+                        if (oIdx === m.ans) {
+                          cls = 'bg-emerald-100 dark:bg-emerald-950 border-emerald-700 text-emerald-900 dark:text-emerald-200 font-bold';
+                        } else if (oIdx === userChoice) {
+                          cls = 'bg-red-100 dark:bg-red-950 border-red-700 text-red-900 dark:text-red-200';
+                        }
+                      }
+                      return `
+                        <button type="button" data-q="${qIdx}" data-o="${oIdx}"
+                          class="mcq-opt text-left p-3 text-xs sm:text-sm border-2 transition ${cls}">
+                          <span class="font-mono font-bold mr-1.5">${String.fromCharCode(65 + oIdx)}.</span>${opt[0]}
+                        </button>
+                      `;
+                    }).join('')}
+                  </div>
+                  ${isAnswered ? `
+                    <div class="mt-3 p-3 border-l-4 ${userChoice === m.ans ? 'border-emerald-700 bg-emerald-50 dark:bg-emerald-950/40' : 'border-red-700 bg-red-50 dark:bg-red-950/40'} text-xs">
+                      <div class="font-bold">${userChoice === m.ans ? 'Correct: ' : `Incorrect (Answer: ${String.fromCharCode(65 + m.ans)}): `}${m.expEn}</div>
+                      <span class="ar text-beige-muted dark:text-night-muted">${m.expAr}</span>
+                    </div>
+                  ` : ''}
+                </div>
+              `;
+            }).join('')}
+          </div>
+
+          <div class="flex justify-center pt-2">
+            <button id="moreQuestionsBottomBtn" type="button" class="px-6 py-3 text-xs sm:text-sm font-extrabold uppercase tracking-wider bg-espresso text-beige-main dark:bg-night-text dark:text-night-main border-2 border-espresso dark:border-night-text hover:opacity-90 transition">
+              More Questions / أسئلة أخرى
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderContent() {
+      const ch = getChapter(state.activeChapterId);
+      if (state.activeTab === 'guide') {
+        tabContent.innerHTML = ch.guideHtml;
+      } else if (state.activeTab === 'story') {
+        tabContent.innerHTML = renderStory(ch);
+      } else {
+        tabContent.innerHTML = renderQuiz(ch);
+        document.querySelectorAll('.mcq-opt').forEach(btn => {
+          btn.addEventListener('click', () => {
+            state.answers[ch.id][Number(btn.dataset.q)] = Number(btn.dataset.o);
+            saveState();
+            renderAll();
+          });
+        });
+        const nextSet = () => {
+          const totalBatches = Math.ceil(ch.mcqs.length / BATCH_SIZE);
+          state.batchIndex[ch.id] = ((state.batchIndex[ch.id] || 0) + 1) % totalBatches;
+          saveState();
+          renderContent();
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        };
+        document.getElementById('moreQuestionsBtn')?.addEventListener('click', nextSet);
+        document.getElementById('moreQuestionsBottomBtn')?.addEventListener('click', nextSet);
+        document.getElementById('resetQuizBtn')?.addEventListener('click', () => {
+          state.answers[ch.id] = {};
+          state.batchIndex[ch.id] = 0;
+          saveState();
+          renderAll();
+        });
+      }
+    }
+
+    function renderAll() {
+      computeGlobalProgress();
+      renderSidebar();
+      renderHeader();
+      renderTabButtons();
+      renderContent();
+    }
+
+    tabBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.activeTab = btn.dataset.tab;
+        saveState();
+        renderTabButtons();
+        renderContent();
+      });
+    });
+
+    mobileMenuBtn.addEventListener('click', () => {
+      sidebar.classList.toggle('-translate-x-full');
+      sidebarBackdrop.classList.toggle('hidden');
+    });
+
+    sidebarBackdrop.addEventListener('click', () => {
+      sidebar.classList.add('-translate-x-full');
+      sidebarBackdrop.classList.add('hidden');
+    });
+
+    themeToggle.addEventListener('click', () => {
+      const isDark = document.documentElement.classList.toggle('dark');
+      state.theme = isDark ? 'dark' : 'light';
+      themeLabel.textContent = isDark ? 'LIGHT MODE' : 'DARK MODE';
+      saveState();
+    });
+
+    resetProgressBtn.addEventListener('click', () => {
+      resetConfirmBox.classList.toggle('hidden');
+    });
+
+    confirmResetNo.addEventListener('click', () => {
+      resetConfirmBox.classList.add('hidden');
+    });
+
+    confirmResetYes.addEventListener('click', () => {
+      state.answers = {};
+      state.completed = {};
+      state.batchIndex = {};
+      resetConfirmBox.classList.add('hidden');
+      saveState();
+      renderAll();
+    });
+
+    loadState();
+    renderAll();
+  </script>
+</body>
+</html>
